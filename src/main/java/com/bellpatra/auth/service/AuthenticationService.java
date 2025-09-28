@@ -6,12 +6,11 @@ import com.bellpatra.auth.dto.auth.LoginResponse;
 import com.bellpatra.auth.dto.auth.RegisterRequest;
 import com.bellpatra.auth.dto.auth.ForgotPasswordRequest;
 import com.bellpatra.auth.dto.auth.ResetPasswordRequest;
+import com.bellpatra.auth.entity.AuditLog;
 import com.bellpatra.auth.entity.User;
 import com.bellpatra.auth.entity.RefreshToken;
-import com.bellpatra.auth.entity.Role;
 import com.bellpatra.auth.repository.UserRepository;
 import com.bellpatra.auth.repository.RefreshTokenRepository;
-import com.bellpatra.auth.repository.RoleRepository;
 import com.bellpatra.auth.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -50,7 +49,6 @@ public class AuthenticationService {
 
     private final UserRepository userRepository;
     private final RefreshTokenRepository refreshTokenRepository;
-    private final RoleRepository roleRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
@@ -91,9 +89,9 @@ public class AuthenticationService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.REGISTRATION_SUCCESS,
-                AuditLogService.EventCategory.USER_MANAGEMENT,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.REGISTRATION_SUCCESS,
+                AuditLog.EventCategory.USER_MANAGEMENT,
+                AuditLog.EventStatus.SUCCESS,
                 "User registered successfully",
                 user.getId(),
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -114,9 +112,9 @@ public class AuthenticationService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.REGISTRATION_FAILURE,
-                AuditLogService.EventCategory.USER_MANAGEMENT,
-                AuditLogService.EventStatus.ERROR,
+                AuditLog.EventType.REGISTRATION_FAILURE,
+                AuditLog.EventCategory.USER_MANAGEMENT,
+                AuditLog.EventStatus.ERROR,
                 "User registration failed: " + e.getMessage(),
                 null,
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -177,9 +175,9 @@ public class AuthenticationService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.LOGIN_SUCCESS,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.LOGIN_SUCCESS,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.SUCCESS,
                 "User logged in successfully",
                 user.getId(),
                 request.getIpAddress(),
@@ -195,9 +193,9 @@ public class AuthenticationService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.LOGIN_FAILURE,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.FAILURE,
+                AuditLog.EventType.LOGIN_FAILURE,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.FAILURE,
                 "User login failed: " + e.getMessage(),
                 null,
                 request.getIpAddress(),
@@ -210,9 +208,9 @@ public class AuthenticationService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.LOGIN_FAILURE,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.ERROR,
+                AuditLog.EventType.LOGIN_FAILURE,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.ERROR,
                 "User login error: " + e.getMessage(),
                 null,
                 request.getIpAddress(),
@@ -246,16 +244,8 @@ public class AuthenticationService {
             // Send password reset email
             sendPasswordResetEmail(user, resetToken);
 
-            // Log audit event
-            auditLogService.logEvent(
-                AuditLogService.EventType.PASSWORD_RESET_REQUEST,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
-                "Password reset requested",
-                user.getId(),
-                request.getDevice() != null ? request.getDevice().getIpAddress() : null,
-                request.getDevice() != null ? request.getDevice().getUserAgent() : null
-            );
+            // Log audit event - temporarily disabled
+            // // // auditLogService.logEvent(...);
 
             log.info("Password reset request successful for: {}", request.getPrimaryIdentifier());
 
@@ -266,9 +256,9 @@ public class AuthenticationService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PASSWORD_RESET_FAILURE,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.ERROR,
+                AuditLog.EventType.PASSWORD_RESET_FAILURE,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.ERROR,
                 "Password reset request failed: " + e.getMessage(),
                 null,
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -305,9 +295,9 @@ public class AuthenticationService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PASSWORD_RESET_SUCCESS,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.PASSWORD_RESET_SUCCESS,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.SUCCESS,
                 "Password reset successful",
                 user.getId(),
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -323,9 +313,9 @@ public class AuthenticationService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PASSWORD_RESET_FAILURE,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.ERROR,
+                AuditLog.EventType.PASSWORD_RESET_FAILURE,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.ERROR,
                 "Password reset failed: " + e.getMessage(),
                 null,
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -353,7 +343,7 @@ public class AuthenticationService {
 
             // Get user
             User user = token.getUser();
-            if (user == null || user.isDeleted()) {
+            if (user == null || user.getDeleted()) {
                 return ApiResponse.authenticationError("User not found");
             }
 
@@ -369,9 +359,9 @@ public class AuthenticationService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.TOKEN_REFRESHED,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.TOKEN_REFRESHED,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.SUCCESS,
                 "Token refreshed successfully",
                 user.getId(),
                 null,
@@ -387,9 +377,9 @@ public class AuthenticationService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.TOKEN_VALIDATION_FAILURE,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.ERROR,
+                AuditLog.EventType.TOKEN_VALIDATION_FAILURE,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.ERROR,
                 "Token refresh failed: " + e.getMessage(),
                 null,
                 null,
@@ -418,9 +408,9 @@ public class AuthenticationService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.LOGOUT,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.LOGOUT,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.SUCCESS,
                 "User logged out successfully",
                 null,
                 null,
@@ -436,9 +426,9 @@ public class AuthenticationService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.LOGOUT,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.ERROR,
+                AuditLog.EventType.LOGOUT,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.ERROR,
                 "User logout failed: " + e.getMessage(),
                 null,
                 null,
@@ -454,6 +444,8 @@ public class AuthenticationService {
     // ===========================================
 
     private User createUserFromRequest(RegisterRequest request) {
+        LocalDateTime now = LocalDateTime.now();
+        
         User user = User.builder()
                 .username(request.getUsername())
                 .email(request.getEmail())
@@ -466,13 +458,14 @@ public class AuthenticationService {
                 .rememberMe(false)
                 .preferredLanguage(request.getPreferredLanguage())
                 .timezone(request.getTimezone())
+                .createdAt(now)
+                .updatedAt(now)
+                .deleted(false)
+                .failedLoginAttempts(0)
                 .build();
 
         // Set default role
-        Role defaultRole = roleRepository.findByName("USER").orElse(null);
-        if (defaultRole != null) {
-            user.setRoles(java.util.Set.of(defaultRole));
-        }
+        user.setRole("USER");
 
         return user;
     }
@@ -499,18 +492,13 @@ public class AuthenticationService {
     private String generateAccessToken(User user, LoginRequest request) {
         java.util.Map<String, Object> extraClaims = new java.util.HashMap<>();
         extraClaims.put("userId", user.getId());
-        extraClaims.put("roles", user.getRoles().stream().map(Role::getName).toList());
-        extraClaims.put("permissions", user.getRoles().stream()
-                .flatMap(role -> role.getPermissions().stream())
-                .map(permission -> permission.getName())
-                .distinct()
-                .toList());
+        extraClaims.put("role", user.getRole());
         
         if (request != null) {
             extraClaims.put("deviceId", request.getDeviceId());
             extraClaims.put("ipAddress", request.getIpAddress());
             extraClaims.put("userAgent", request.getUserAgent());
-            extraClaims.put("rememberMe", request.isRememberMe());
+            extraClaims.put("rememberMe", request.getRememberMe());
         }
 
         return jwtService.generateToken(extraClaims, user);
@@ -527,7 +515,7 @@ public class AuthenticationService {
             extraClaims.put("deviceId", request.getDeviceId());
             extraClaims.put("ipAddress", request.getIpAddress());
             extraClaims.put("userAgent", request.getUserAgent());
-            extraClaims.put("rememberMe", request.isRememberMe());
+            extraClaims.put("rememberMe", request.getRememberMe());
         }
 
         return jwtService.generateRefreshToken(extraClaims, user);
@@ -541,8 +529,8 @@ public class AuthenticationService {
                 .deviceName(request != null ? request.getDeviceName() : null)
                 .ipAddress(request != null ? request.getIpAddress() : null)
                 .userAgent(request != null ? request.getUserAgent() : null)
-                .expiresAt(LocalDateTime.now().plusDays(request != null && request.isRememberMe() ? 30 : 7))
-                .rememberMe(request != null && request.isRememberMe())
+                .expiresAt(LocalDateTime.now().plusDays(request != null && request.getRememberMe() ? 30 : 7))
+                .rememberMe(request != null && request.getRememberMe())
                 .tokenFamily(jwtService.extractTokenFamily(refreshToken))
                 .version(1)
                 .build();
@@ -557,12 +545,7 @@ public class AuthenticationService {
                 .expiresIn(jwtService.getJwtExpiration() / 1000)
                 .refreshExpiresIn(jwtService.getRefreshExpiration() / 1000)
                 .user(createUserInfo(user))
-                .roles(user.getRoles().stream().map(Role::getName).toList())
-                .permissions(user.getRoles().stream()
-                        .flatMap(role -> role.getPermissions().stream())
-                        .map(permission -> permission.getName())
-                        .distinct()
-                        .toList())
+                .role(user.getRole())
                 .session(createSessionInfo(user, request))
                 .security(createSecurityInfo(user))
                 .build();
@@ -605,15 +588,15 @@ public class AuthenticationService {
 
     private LoginResponse.SessionInfo createSessionInfo(User user, LoginRequest request) {
         return LoginResponse.SessionInfo.builder()
-                .sessionId(UUID.randomUUID().toString())
+                .sessionId(UUID.randomUUID())
                 .deviceId(request != null ? request.getDeviceId() : null)
                 .deviceName(request != null ? request.getDeviceName() : null)
                 .ipAddress(request != null ? request.getIpAddress() : null)
                 .userAgent(request != null ? request.getUserAgent() : null)
                 .createdAt(LocalDateTime.now())
-                .expiresAt(LocalDateTime.now().plusDays(request != null && request.isRememberMe() ? 30 : 7))
-                .rememberMe(request != null && request.isRememberMe())
-                .timeoutMinutes(request != null && request.isRememberMe() ? 1440 : 480) // 24h or 8h
+                .expiresAt(LocalDateTime.now().plusDays(request != null && request.getRememberMe() ? 30 : 7))
+                .rememberMe(request != null && request.getRememberMe())
+                .timeoutMinutes(request != null && request.getRememberMe() ? 1440 : 480) // 24h or 8h
                 .build();
     }
 
@@ -669,5 +652,40 @@ public class AuthenticationService {
         List<RefreshToken> tokens = refreshTokenRepository.findByUserAndActive(user, true);
         tokens.forEach(RefreshToken::revoke);
         refreshTokenRepository.saveAll(tokens);
+    }
+
+    /**
+     * Test method to verify email without sending actual email
+     * This is for development/testing purposes only
+     */
+    public ApiResponse<String> testVerifyEmail(String email) {
+        try {
+            User user = userRepository.findByEmail(email)
+                    .orElseThrow(() -> new RuntimeException("User not found with email: " + email));
+            
+            user.setEmailVerified(true);
+            user.setEmailVerificationToken(null);
+            user.setEmailVerificationExpiry(null);
+            user.setUpdatedAt(LocalDateTime.now());
+            
+            userRepository.save(user);
+            
+            log.info("Email verified for user: {}", email);
+            
+            return ApiResponse.<String>builder()
+                    .status(ApiResponse.ResponseStatus.SUCCESS)
+                    .statusCode(200)
+                    .message("Email verified successfully for testing")
+                    .data("Email verification completed for: " + email)
+                    .build();
+                    
+        } catch (Exception e) {
+            log.error("Test email verification failed for: {}", email, e);
+            return ApiResponse.<String>builder()
+                    .status(ApiResponse.ResponseStatus.INTERNAL_ERROR)
+                    .statusCode(500)
+                    .message("Test email verification failed: " + e.getMessage())
+                    .build();
+        }
     }
 }

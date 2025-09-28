@@ -24,7 +24,7 @@ import java.util.UUID;
  * @since 2024
  */
 @RestController
-@RequestMapping("/api/v1/pin")
+@RequestMapping("/pin")
 @RequiredArgsConstructor
 @Slf4j
 @Tag(name = "PIN Management", description = "4-digit PIN management APIs")
@@ -120,10 +120,10 @@ public class PinController {
      */
     @GetMapping("/status")
     @Operation(summary = "Get PIN status", description = "Retrieves the user's PIN status")
-    public ResponseEntity<ApiResponse<PinStatusResponse>> getPinStatus() {
+    public ResponseEntity<ApiResponse<PinService.PinStatusResponse>> getPinStatus() {
         log.info("Received get PIN status request");
         
-        ApiResponse<PinStatusResponse> response = pinService.getPinStatus();
+        ApiResponse<PinService.PinStatusResponse> response = pinService.getPinStatus();
         
         return ResponseEntity.status(response.getStatusCode()).body(response);
     }
@@ -168,10 +168,10 @@ public class PinController {
      */
     @GetMapping("/history")
     @Operation(summary = "Get PIN history", description = "Retrieves the user's PIN history")
-    public ResponseEntity<ApiResponse<PinHistoryResponse>> getPinHistory() {
+    public ResponseEntity<ApiResponse<PinService.PinHistoryResponse>> getPinHistory() {
         log.info("Received get PIN history request");
         
-        ApiResponse<PinHistoryResponse> response = pinService.getPinHistory();
+        ApiResponse<PinService.PinHistoryResponse> response = pinService.getPinHistory();
         
         return ResponseEntity.status(response.getStatusCode()).body(response);
     }

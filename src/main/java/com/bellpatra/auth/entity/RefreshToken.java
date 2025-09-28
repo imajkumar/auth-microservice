@@ -159,6 +159,14 @@ public class RefreshToken {
     private String scope;
 
     /**
+     * Number of failed attempts to use this token
+     * Used for security monitoring
+     */
+    @Column(nullable = false)
+    @Builder.Default
+    private Integer failedAttempts = 0;
+
+    /**
      * Audit fields - Last update timestamp
      */
     @UpdateTimestamp

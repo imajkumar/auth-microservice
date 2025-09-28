@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Service - API Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .service-info {
+            background: white;
+            border-left: 5px solid #28a745;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .service-info h3 {
+            color: #28a745;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .service-info ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-info li {
+            margin-bottom: 8px;
+            padding: 5px 0;
+        }
+
+        .service-info strong {
+            color: #495057;
+            min-width: 150px;
+            display: inline-block;
+        }
+
+        .endpoint {
+            background: white;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .endpoint-header {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .endpoint-title {
+            font-size: 1.3em;
+            color: #495057;
+            margin-bottom: 5px;
+        }
+
+        .endpoint-method {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .method-post { background: #28a745; color: white; }
+        .method-get { background: #007bff; color: white; }
+        .method-put { background: #ffc107; color: #212529; }
+        .method-delete { background: #dc3545; color: white; }
+
+        .endpoint-path {
+            font-family: 'Courier New', monospace;
+            background: #e9ecef;
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .endpoint-description {
+            color: #6c757d;
+            margin-top: 10px;
+        }
+
+        .endpoint-content {
+            padding: 25px;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .code-block.bash {
+            background: #1a202c;
+        }
+
+        .code-block.json {
+            background: #2d3748;
+        }
+
+        .response-codes {
+            margin-top: 20px;
+        }
+
+        .response-codes h4 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .response-code {
+            display: inline-block;
+            margin: 5px 10px 5px 0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .code-200 { background: #d4edda; color: #155724; }
+        .code-201 { background: #d4edda; color: #155724; }
+        .code-400 { background: #f8d7da; color: #721c24; }
+        .code-401 { background: #f8d7da; color: #721c24; }
+        .code-404 { background: #f8d7da; color: #721c24; }
+        .code-409 { background: #fff3cd; color: #856404; }
+        .code-423 { background: #f8d7da; color: #721c24; }
+        .code-429 { background: #fff3cd; color: #856404; }
+        .code-500 { background: #f8d7da; color: #721c24; }
+
+        .section-title {
+            font-size: 2em;
+            color: #495057;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .quick-start {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .quick-start h3 {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .quick-start ol {
+            margin-left: 20px;
+        }
+
+        .quick-start li {
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            color: #6c757d;
+        }
+
+        .toc {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .toc h3 {
+            color: #495057;
+            margin-bottom: 15px;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .toc a:hover {
+            background-color: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+                flex-direction: column;
+            }
+            
+            .endpoint-content {
+                padding: 15px;
+            }
+            
+            .code-block {
+                font-size: 0.8em;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 Authentication Service</h1>
+            <p>API Endpoints Documentation</p>
+        </div>
+
+        <div class="service-info">
+            <h3>Service Details</h3>
+            <ul>
+                <li><strong>Service Name:</strong> Authentication Service</li>
+                <li><strong>Port:</strong> 8061</li>
+                <li><strong>Base URL:</strong> <code>http://localhost:8061</code></li>
+                <li><strong>Context Path:</strong> <code>/api/v1</code></li>
+                <li><strong>Description:</strong> Handles user authentication, registration, password management, JWT tokens, and PIN-based security</li>
+                <li><strong>Features:</strong> JWT Authentication, OAuth2 (Google), PIN Security, Email Verification, Password Reset, Remember Me</li>
+            </ul>
+        </div>
+
+        <div class="toc">
+            <h3>Table of Contents</h3>
+            <ul>
+                <li><a href="#auth">🔑 Authentication Endpoints</a></li>
+                <li><a href="#password">🔒 Password Management</a></li>
+                <li><a href="#pin">📱 PIN Management</a></li>
+                <li><a href="#oauth">🔐 OAuth2 Integration</a></li>
+                <li><a href="#profile">📊 User Profile Management</a></li>
+                <li><a href="#system">🔍 System Information</a></li>
+                <li><a href="#docs">📚 API Documentation</a></li>
+                <li><a href="#config">🔧 Configuration</a></li>
+                <li><a href="#quickstart">🚀 Quick Start</a></li>
+            </ul>
+        </div>
+
+        <h2 class="section-title" id="auth">🔑 Authentication Endpoints</h2>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <div class="endpoint-title">
+                    <span class="endpoint-method method-post">POST</span>
+                    <span class="endpoint-path">/api/v1/auth/register</span>
+                </div>
+                <div class="endpoint-description">Register a new user account</div>
+            </div>
+            <div class="endpoint-content">
+                <h4>Request Example:</h4>
+                <div class="code-block bash">
+curl -X POST http://localhost:8061/api/v1/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "john_doe",
+    "email": "john@example.com",
+    "password": "SecurePass123!",
+    "firstName": "John",
+    "lastName": "Doe",
+    "phone": "+1234567890",
+    "rememberMe": true
+  }'
+                </div>
+                
+                <h4>Request Body:</h4>
+                <div class="code-block json">
+{
+  "username": "string (required, 3-50 chars)",
+  "email": "string (required, valid email)",
+  "password": "string (required, min 8 chars)",
+  "firstName": "string (required, 2-50 chars)",
+  "lastName": "string (required, 2-50 chars)",
+  "phone": "string (optional, valid phone)",
+  "rememberMe": "boolean (optional, default: false)"
+}
+                </div>
+
+                <div class="response-codes">
+                    <h4>Response Codes:</h4>
+                    <span class="response-code code-201">201 - Success</span>
+                    <span class="response-code code-400">400 - Bad Request</span>
+                    <span class="response-code code-409">409 - Conflict</span>
+                    <span class="response-code code-500">500 - Server Error</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <div class="endpoint-title">
+                    <span class="endpoint-method method-post">POST</span>
+                    <span class="endpoint-path">/api/v1/auth/login</span>
+                </div>
+                <div class="endpoint-description">Authenticate user and return JWT tokens</div>
+            </div>
+            <div class="endpoint-content">
+                <h4>Request Example:</h4>
+                <div class="code-block bash">
+curl -X POST http://localhost:8061/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "identifier": "john@example.com",
+    "password": "SecurePass123!",
+    "rememberMe": true,
+    "device": {
+      "ipAddress": "192.168.1.100",
+      "userAgent": "Mozilla/5.0..."
+    }
+  }'
+                </div>
+
+                <h4>Response Example:</h4>
+                <div class="code-block json">
+{
+  "status": "SUCCESS",
+  "message": "Login successful",
+  "data": {
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "tokenType": "Bearer",
+    "expiresIn": 86400,
+    "refreshExpiresIn": 604800,
+    "user": {
+      "id": "123e4567-e89b-12d3-a456-426614174000",
+      "username": "john_doe",
+      "email": "john@example.com",
+      "firstName": "John",
+      "lastName": "Doe",
+      "status": "ACTIVE",
+      "lastLogin": "2024-01-15T10:30:00Z"
+    },
+    "role": "USER",
+    "session": {
+      "sessionId": "123e4567-e89b-12d3-a456-426614174001",
+      "deviceId": "device_123",
+      "ipAddress": "192.168.1.100",
+      "userAgent": "Mozilla/5.0...",
+      "loginTime": "2024-01-15T10:30:00Z",
+      "rememberMe": true,
+      "status": "ACTIVE"
+    }
+  }
+}
+                </div>
+
+                <div class="response-codes">
+                    <h4>Response Codes:</h4>
+                    <span class="response-code code-200">200 - Success</span>
+                    <span class="response-code code-401">401 - Unauthorized</span>
+                    <span class="response-code code-423">423 - Locked</span>
+                    <span class="response-code code-429">429 - Too Many Requests</span>
+                    <span class="response-code code-500">500 - Server Error</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <div class="endpoint-title">
+                    <span class="endpoint-method method-post">POST</span>
+                    <span class="endpoint-path">/api/v1/auth/refresh</span>
+                </div>
+                <div class="endpoint-description">Refresh access token using refresh token</div>
+            </div>
+            <div class="endpoint-content">
+                <h4>Request Example:</h4>
+                <div class="code-block bash">
+curl -X POST http://localhost:8061/api/v1/auth/refresh \
+  -H "Content-Type: application/json" \
+  -d '{
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  }'
+                </div>
+
+                <div class="response-codes">
+                    <h4>Response Codes:</h4>
+                    <span class="response-code code-200">200 - Success</span>
+                    <span class="response-code code-401">401 - Unauthorized</span>
+                    <span class="response-code code-500">500 - Server Error</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <div class="endpoint-title">
+                    <span class="endpoint-method method-post">POST</span>
+                    <span class="endpoint-path">/api/v1/auth/logout</span>
+                </div>
+                <div class="endpoint-description">Logout user and invalidate tokens</div>
+            </div>
+            <div class="endpoint-content">
+                <h4>Request Example:</h4>
+                <div class="code-block bash">
+curl -X POST http://localhost:8061/api/v1/auth/logout \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  }'
+                </div>
+
+                <div class="response-codes">
+                    <h4>Response Codes:</h4>
+                    <span class="response-code code-200">200 - Success</span>
+                    <span class="response-code code-401">401 - Unauthorized</span>
+                    <span class="response-code code-500">500 - Server Error</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="password">🔒 Password Management</h2>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <div class="endpoint-title">
+                    <span class="endpoint-method method-post">POST</span>
+                    <span class="endpoint-path">/api/v1/auth/forgot-password</span>
+                </div>
+                <div class="endpoint-description">Request password reset email</div>
+            </div>
+            <div class="endpoint-content">
+                <h4>Request Example:</h4>
+                <div class="code-block bash">
+curl -X POST http://localhost:8061/api/v1/auth/forgot-password \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "john@example.com"
+  }'
+                </div>
+
+                <div class="response-codes">
+                    <h4>Response Codes:</h4>
+                    <span class="response-code code-200">200 - Success</span>
+                    <span class="response-code code-404">404 - Not Found</span>
+                    <span class="response-code code-429">429 - Too Many Requests</span>
+                    <span class="response-code code-500">500 - Server Error</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <div class="endpoint-title">
+                    <span class="endpoint-method method-post">POST</span>
+                    <span class="endpoint-path">/api/v1/auth/reset-password</span>
+                </div>
+                <div class="endpoint-description">Reset password using reset token</div>
+            </div>
+            <div class="endpoint-content">
+                <h4>Request Example:</h4>
+                <div class="code-block bash">
+curl -X POST http://localhost:8061/api/v1/auth/reset-password \
+  -H "Content-Type: application/json" \
+  -d '{
+    "token": "reset_token_123",
+    "newPassword": "NewSecurePass123!"
+  }'
+                </div>
+
+                <div class="response-codes">
+                    <h4>Response Codes:</h4>
+                    <span class="response-code code-200">200 - Success</span>
+                    <span class="response-code code-400">400 - Bad Request</span>
+                    <span class="response-code code-410">410 - Gone</span>
+                    <span class="response-code code-500">500 - Server Error</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="pin">📱 PIN Management</h2>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <div class="endpoint-title">
+                    <span class="endpoint-method method-post">POST</span>
+                    <span class="endpoint-path">/api/v1/pin/set</span>
+                </div>
+                <div class="endpoint-description">Set or update user PIN</div>
+            </div>
+            <div class="endpoint-content">
+                <h4>Request Example:</h4>
+                <div class="code-block bash">
+curl -X POST http://localhost:8061/api/v1/pin/set \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "pin": "1234",
+    "confirmPin": "1234"
+  }'
+                </div>
+
+                <div class="response-codes">
+                    <h4>Response Codes:</h4>
+                    <span class="response-code code-200">200 - Success</span>
+                    <span class="response-code code-400">400 - Bad Request</span>
+                    <span class="response-code code-401">401 - Unauthorized</span>
+                    <span class="response-code code-500">500 - Server Error</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <div class="endpoint-title">
+                    <span class="endpoint-method method-post">POST</span>
+                    <span class="endpoint-path">/api/v1/pin/verify</span>
+                </div>
+                <div class="endpoint-description">Verify user PIN</div>
+            </div>
+            <div class="endpoint-content">
+                <h4>Request Example:</h4>
+                <div class="code-block bash">
+curl -X POST http://localhost:8061/api/v1/pin/verify \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "pin": "1234"
+  }'
+                </div>
+
+                <div class="response-codes">
+                    <h4>Response Codes:</h4>
+                    <span class="response-code code-200">200 - Success</span>
+                    <span class="response-code code-400">400 - Bad Request</span>
+                    <span class="response-code code-401">401 - Unauthorized</span>
+                    <span class="response-code code-423">423 - Locked</span>
+                    <span class="response-code code-500">500 - Server Error</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="oauth">🔐 OAuth2 Integration</h2>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <div class="endpoint-title">
+                    <span class="endpoint-method method-get">GET</span>
+                    <span class="endpoint-path">/api/v1/auth/oauth2/authorization/google</span>
+                </div>
+                <div class="endpoint-description">Initiate Google OAuth2 login</div>
+            </div>
+            <div class="endpoint-content">
+                <h4>Request Example:</h4>
+                <div class="code-block bash">
+curl -X GET "http://localhost:8061/api/v1/auth/oauth2/authorization/google"
+                </div>
+
+                <div class="response-codes">
+                    <h4>Response Codes:</h4>
+                    <span class="response-code code-302">302 - Redirect</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="profile">📊 User Profile Management</h2>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <div class="endpoint-title">
+                    <span class="endpoint-method method-get">GET</span>
+                    <span class="endpoint-path">/api/v1/auth/profile</span>
+                </div>
+                <div class="endpoint-description">Get current user profile</div>
+            </div>
+            <div class="endpoint-content">
+                <h4>Request Example:</h4>
+                <div class="code-block bash">
+curl -X GET http://localhost:8061/api/v1/auth/profile \
+  -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                </div>
+
+                <div class="response-codes">
+                    <h4>Response Codes:</h4>
+                    <span class="response-code code-200">200 - Success</span>
+                    <span class="response-code code-401">401 - Unauthorized</span>
+                    <span class="response-code code-500">500 - Server Error</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="system">🔍 System Information</h2>
+
+        <div class="endpoint">
+            <div class="endpoint-header">
+                <div class="endpoint-title">
+                    <span class="endpoint-method method-get">GET</span>
+                    <span class="endpoint-path">/api/v1/health</span>
+                </div>
+                <div class="endpoint-description">Check service health status</div>
+            </div>
+            <div class="endpoint-content">
+                <h4>Request Example:</h4>
+                <div class="code-block bash">
+curl -X GET http://localhost:8061/api/v1/health
+                </div>
+
+                <h4>Response Example:</h4>
+                <div class="code-block json">
+{
+  "status": "UP",
+  "components": {
+    "db": {
+      "status": "UP",
+      "details": {
+        "database": "PostgreSQL",
+        "validationQuery": "isValid()"
+      }
+    },
+    "redis": {
+      "status": "UP"
+    },
+    "kafka": {
+      "status": "UP"
+    }
+  }
+}
+                </div>
+
+                <div class="response-codes">
+                    <h4>Response Codes:</h4>
+                    <span class="response-code code-200">200 - Success</span>
+                    <span class="response-code code-503">503 - Service Unavailable</span>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="docs">📚 API Documentation</h2>
+
+        <div class="service-info">
+            <h3>Interactive Documentation</h3>
+            <ul>
+                <li><strong>Swagger UI:</strong> <a href="http://localhost:8061/api/v1/swagger-ui.html" target="_blank">http://localhost:8061/api/v1/swagger-ui.html</a></li>
+                <li><strong>OpenAPI Spec:</strong> <a href="http://localhost:8061/api/v1/api-docs" target="_blank">http://localhost:8061/api/v1/api-docs</a></li>
+            </ul>
+        </div>
+
+        <h2 class="section-title" id="config">🔧 Configuration</h2>
+
+        <div class="service-info">
+            <h3>Environment Variables</h3>
+            <div class="code-block bash">
+# Database
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/chakra_erp
+SPRING_DATASOURCE_USERNAME=chakra_user
+SPRING_DATASOURCE_PASSWORD=chakra_secure_password_123
+
+# Redis
+SPRING_DATA_REDIS_HOST=localhost
+SPRING_DATA_REDIS_PORT=6379
+SPRING_DATA_REDIS_PASSWORD=chakra_redis_password_123
+
+# Kafka
+SPRING_KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+
+# JWT
+APP_JWT_SECRET=your-secret-key
+APP_JWT_EXPIRATION=86400000
+APP_JWT_REFRESH_EXPIRATION=604800000
+            </div>
+        </div>
+
+        <div class="quick-start" id="quickstart">
+            <h3>🚀 Quick Start</h3>
+            <ol>
+                <li><strong>Start the service:</strong><br>
+                    <code>mvn spring-boot:run</code>
+                </li>
+                <li><strong>Test registration:</strong><br>
+                    <code>curl -X POST http://localhost:8061/api/v1/auth/register -H "Content-Type: application/json" -d '{"username":"testuser","email":"test@example.com","password":"password123","firstName":"Test","lastName":"User"}'</code>
+                </li>
+                <li><strong>Test login:</strong><br>
+                    <code>curl -X POST http://localhost:8061/api/v1/auth/login -H "Content-Type: application/json" -d '{"identifier":"test@example.com","password":"password123"}'</code>
+                </li>
+            </ol>
+        </div>
+
+        <div class="footer">
+            <p><strong>Chakra ERP Authentication Service</strong> | Version 1.0 | © 2024</p>
+        </div>
+    </div>
+</body>
+</html>

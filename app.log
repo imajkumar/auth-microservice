@@ -1,0 +1,2642 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/opt/homebrew/Cellar/maven/3.9.11/libexec/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------------< com.bellpatra:auth >-------------------------
+[INFO] Building auth 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.5.6:run (default-cli) > test-compile @ auth >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ auth ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ auth ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ auth ---
+[INFO] skip non existing resourceDirectory /Users/ayra/Documents/chakraERP/auth-service/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ auth ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:3.5.6:run (default-cli) < test-compile @ auth <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.5.6:run (default-cli) @ auth ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.6)
+
+2025-09-28 21:57:16 - Starting AuthApplication using Java 24.0.2 with PID 47091 (/Users/ayra/Documents/chakraERP/auth-service/target/classes started by ayra in /Users/ayra/Documents/chakraERP/auth-service)
+2025-09-28 21:57:16 - Running with Spring Boot v3.5.6, Spring v6.2.11
+2025-09-28 21:57:16 - No active profile set, falling back to 1 default profile: "default"
+2025-09-28 21:57:17 - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-28 21:57:17 - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-28 21:57:17 - Finished Spring Data repository scanning in 110 ms. Found 4 JPA repository interfaces.
+2025-09-28 21:57:17 - Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-28 21:57:17 - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-09-28 21:57:17 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.bellpatra.auth.repository.AuditLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-28 21:57:17 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.bellpatra.auth.repository.PinRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-28 21:57:17 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.bellpatra.auth.repository.RefreshTokenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-28 21:57:17 - Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.bellpatra.auth.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-28 21:57:17 - Finished Spring Data repository scanning in 5 ms. Found 0 Redis repository interfaces.
+2025-09-28 21:57:18 - Tomcat initialized with port 8061 (http)
+2025-09-28 21:57:18 - Starting service [Tomcat]
+2025-09-28 21:57:18 - Starting Servlet engine: [Apache Tomcat/10.1.46]
+2025-09-28 21:57:18 - Initializing Spring embedded WebApplicationContext
+2025-09-28 21:57:18 - Root WebApplicationContext: initialization completed in 2164 ms
+2025-09-28 21:57:18 - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-28 21:57:18 - HHH000412: Hibernate ORM core version 6.6.29.Final
+2025-09-28 21:57:18 - HHH000026: Second-level cache disabled
+2025-09-28 21:57:18 - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-28 21:57:18 - HikariPool-1 - Starting...
+2025-09-28 21:57:19 - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5895c065
+2025-09-28 21:57:19 - HikariPool-1 - Start completed.
+2025-09-28 21:57:19 - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-28 21:57:19 - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 15.14
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-09-28 21:57:20 - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-28 21:57:21 - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-28 21:57:21 - Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-09-28 21:57:28 - Filter 'jwtAuthenticationFilter' configured for use
+2025-09-28 21:57:28 - Filter 'webMvcObservationFilter' configured for use
+2025-09-28 21:57:30 - Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2025-09-28 21:57:30 - Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by io.netty.util.internal.PlatformDependent0$2 (file:/Users/ayra/.m2/repository/io/netty/netty-common/4.1.127.Final/netty-common-4.1.127.Final.jar)
+WARNING: Please consider reporting this to the maintainers of class io.netty.util.internal.PlatformDependent0$2
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+2025-09-28 21:57:31 - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-28 21:57:31 - Adding welcome page: class path resource [static/index.html]
+2025-09-28 21:57:32 - 32 mappings in 'requestMappingHandlerMapping'
+2025-09-28 21:57:32 - Patterns [/webjars/**, /**, /swagger-ui*/*swagger-initializer.js, /swagger-ui*/**] in 'resourceHandlerMapping'
+2025-09-28 21:57:32 - Exposing 4 endpoints beneath base path '/actuator'
+2025-09-28 21:57:32 - Will secure any request with filters: DisableEncodeUrlFilter, WebAsyncManagerIntegrationFilter, SecurityContextHolderFilter, HeaderWriterFilter, CorsFilter, LogoutFilter, JwtAuthenticationFilter, RequestCacheAwareFilter, SecurityContextHolderAwareRequestFilter, AnonymousAuthenticationFilter, SessionManagementFilter, ExceptionTranslationFilter, AuthorizationFilter
+2025-09-28 21:57:32 - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-09-28 21:57:33 - ControllerAdvice beans: 2 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-09-28 21:57:33 - Property 'userDn' not set - anonymous context will be used for read-only operations
+2025-09-28 21:57:33 - Tomcat started on port 8061 (http) with context path '/api/v1'
+2025-09-28 21:57:33 - Started AuthApplication in 17.925 seconds (process running for 18.259)
+2025-09-28 21:57:34 - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-28 21:57:34 - Initializing Servlet 'dispatcherServlet'
+2025-09-28 21:57:34 - Detected StandardServletMultipartResolver
+2025-09-28 21:57:34 - Detected AcceptHeaderLocaleResolver
+2025-09-28 21:57:34 - Detected FixedThemeResolver
+2025-09-28 21:57:34 - Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@4a41faaa
+2025-09-28 21:57:34 - Detected org.springframework.web.servlet.support.SessionFlashMapManager@29090da9
+2025-09-28 21:57:34 - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2025-09-28 21:57:34 - Completed initialization in 2 ms
+2025-09-28 21:57:34 - Securing GET /actuator/prometheus
+2025-09-28 21:57:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:57:34 - Secured GET /actuator/prometheus
+2025-09-28 21:57:34 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 21:57:34 - Read "application/octet-stream" to []
+2025-09-28 21:57:34 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 21:57:34 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 21:57:34 - Completed 200 OK
+2025-09-28 21:57:43 - Securing GET /actuator/health
+2025-09-28 21:57:43 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:57:43 - Secured GET /actuator/health
+2025-09-28 21:57:43 - GET "/api/v1/actuator/health", parameters={}
+2025-09-28 21:57:43 - Read "application/octet-stream" to []
+2025-09-28 21:57:44 - Using 'application/vnd.spring-boot.actuator.v3+json', given [*/*] and supported [application/vnd.spring-boot.actuator.v3+json, application/vnd.spring-boot.actuator.v2+json, application/json]
+2025-09-28 21:57:45 - Writing [org.springframework.boot.actuate.health.SystemHealth@550fe4bc]
+2025-09-28 21:57:45 - Completed 200 OK
+2025-09-28 21:57:49 - Securing GET /actuator/prometheus
+2025-09-28 21:57:49 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:57:49 - Secured GET /actuator/prometheus
+2025-09-28 21:57:49 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 21:57:50 - Read "application/octet-stream" to []
+2025-09-28 21:57:50 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 21:57:50 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 21:57:50 - Completed 200 OK
+2025-09-28 21:57:50 - Securing POST /auth/register
+2025-09-28 21:57:50 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:57:50 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 21:57:50 - Secured POST /auth/register
+2025-09-28 21:57:50 - POST "/api/v1/auth/register", parameters={}
+2025-09-28 21:57:50 - Mapped to com.bellpatra.auth.controller.AuthController#register(RegisterRequest)
+2025-09-28 21:57:50 - Read "application/json;charset=UTF-8" to [RegisterRequest(username=j1ohndoe, email=j1ohn.doe@example.com, phone=null, password=SecurePass123!, (truncated)...]
+2025-09-28 21:57:50 - Received registration request for: j1ohn.doe@example.com
+2025-09-28 21:57:51 - Starting user registration for: j1ohn.doe@example.com
+Hibernate: 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    fetch
+        first ? rows only
+2025-09-28 21:57:51 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 21:57:51 - Writing [ApiResponse(status=CONFLICT, statusCode=409, message=Email already exists, data=null, error=null, me (truncated)...]
+2025-09-28 21:57:51 - Completed 409 CONFLICT
+2025-09-28 21:57:59 - Securing POST /auth/register
+2025-09-28 21:57:59 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:57:59 - Secured POST /auth/register
+2025-09-28 21:57:59 - POST "/api/v1/auth/register", parameters={}
+2025-09-28 21:57:59 - Mapped to com.bellpatra.auth.controller.AuthController#register(RegisterRequest)
+2025-09-28 21:57:59 - Read "application/json;charset=UTF-8" to [RegisterRequest(username=testuser8, email=test8@example.com, phone=null, password=TestPass123!, conf (truncated)...]
+2025-09-28 21:57:59 - Received registration request for: test8@example.com
+2025-09-28 21:58:00 - Starting user registration for: test8@example.com
+Hibernate: 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    fetch
+        first ? rows only
+2025-09-28 21:58:01 - Email verification sent to: test8@example.com
+2025-09-28 21:58:01 - Audit event logged: REGISTRATION_SUCCESS - User registered successfully
+2025-09-28 21:58:01 - User registration successful for: test8@example.com
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, created_by, deleted, deleted_at, deleted_by, email, email_verification_expiry, email_verification_token, email_verified, failed_login_attempts, first_name, google_id, last_login_at, last_name, ldap_dn, locked_until, password, password_reset_expiry, password_reset_token, phone, preferred_language, profile_picture_url, remember_me, role, status, timezone, updated_at, updated_by, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2025-09-28 21:58:03 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 21:58:03 - Writing [ApiResponse(status=SUCCESS, statusCode=201, message=Registration successful. Please check your email (truncated)...]
+2025-09-28 21:58:03 - Completed 201 CREATED
+2025-09-28 21:58:05 - Securing GET /actuator/prometheus
+2025-09-28 21:58:05 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:58:05 - Secured GET /actuator/prometheus
+2025-09-28 21:58:05 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 21:58:05 - Read "application/octet-stream" to []
+2025-09-28 21:58:06 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 21:58:06 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 21:58:06 - Completed 200 OK
+2025-09-28 21:58:06 - Securing POST /auth/register
+2025-09-28 21:58:06 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:58:06 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 21:58:06 - Secured POST /auth/register
+2025-09-28 21:58:06 - POST "/api/v1/auth/register", parameters={}
+2025-09-28 21:58:06 - Mapped to com.bellpatra.auth.controller.AuthController#register(RegisterRequest)
+2025-09-28 21:58:06 - Read "application/json;charset=UTF-8" to [RegisterRequest(username=j16ohndoe, email=j1ohn6.doe@example.com, phone=null, password=SecurePass123 (truncated)...]
+2025-09-28 21:58:06 - Received registration request for: j1ohn6.doe@example.com
+2025-09-28 21:58:06 - Starting user registration for: j1ohn6.doe@example.com
+Hibernate: 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.email=? 
+    fetch
+        first ? rows only
+Hibernate: 
+    select
+        u1_0.id 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+    fetch
+        first ? rows only
+2025-09-28 21:58:07 - Email verification sent to: j1ohn6.doe@example.com
+2025-09-28 21:58:07 - Audit event logged: REGISTRATION_SUCCESS - User registered successfully
+2025-09-28 21:58:07 - User registration successful for: j1ohn6.doe@example.com
+Hibernate: 
+    insert 
+    into
+        users
+        (created_at, created_by, deleted, deleted_at, deleted_by, email, email_verification_expiry, email_verification_token, email_verified, failed_login_attempts, first_name, google_id, last_login_at, last_name, ldap_dn, locked_until, password, password_reset_expiry, password_reset_token, phone, preferred_language, profile_picture_url, remember_me, role, status, timezone, updated_at, updated_by, username, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2025-09-28 21:58:07 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 21:58:07 - Writing [ApiResponse(status=SUCCESS, statusCode=201, message=Registration successful. Please check your email (truncated)...]
+2025-09-28 21:58:07 - Completed 201 CREATED
+2025-09-28 21:58:19 - Securing POST /auth/test/verify-email?email=test8@example.com
+2025-09-28 21:58:19 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:58:19 - Secured POST /auth/test/verify-email?email=test8@example.com
+2025-09-28 21:58:19 - POST "/api/v1/auth/test/verify-email?email=test8@example.com", parameters={masked}
+2025-09-28 21:58:19 - Mapped to com.bellpatra.auth.controller.AuthController#testVerifyEmail(String)
+2025-09-28 21:58:19 - Test email verification for: test8@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+2025-09-28 21:58:19 - Securing GET /actuator/prometheus
+2025-09-28 21:58:19 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:58:19 - Secured GET /actuator/prometheus
+2025-09-28 21:58:19 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 21:58:19 - Read "application/octet-stream" to []
+2025-09-28 21:58:19 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 21:58:19 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 21:58:19 - Completed 200 OK
+2025-09-28 21:58:19 - Email verified for user: test8@example.com
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 21:58:19 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 21:58:19 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Email verified successfully for testing, data=Em (truncated)...]
+2025-09-28 21:58:19 - Completed 200 OK
+2025-09-28 21:58:23 - Securing POST /auth/login
+2025-09-28 21:58:23 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:58:23 - Secured POST /auth/login
+2025-09-28 21:58:23 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 21:58:23 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 21:58:23 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=test8@example.com, password=TestPass123!, rememberMe=false, deviceId=null, d (truncated)...]
+2025-09-28 21:58:23 - Received login request for: test8@example.com
+2025-09-28 21:58:23 - Starting user login for: test8@example.com
+2025-09-28 21:58:23 - Loading user by username: test8@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 21:58:23 - User loaded successfully: test8@example.com
+2025-09-28 21:58:23 - Failed to authenticate since user account is disabled
+2025-09-28 21:58:23 - Authentication failed for user 'test8@example.com' since their account status is User is disabled
+org.springframework.security.authentication.DisabledException: User is disabled
+	at org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider$DefaultPreAuthenticationChecks.check(AbstractUserDetailsAuthenticationProvider.java:334)
+	at org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider.authenticate(AbstractUserDetailsAuthenticationProvider.java:149)
+	at org.springframework.security.authentication.ProviderManager.authenticate(ProviderManager.java:182)
+	at com.bellpatra.auth.service.AuthenticationService.authenticateUser(AuthenticationService.java:475)
+	at com.bellpatra.auth.service.AuthenticationService.login(AuthenticationService.java:147)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.bellpatra.auth.service.AuthenticationService$$SpringCGLIB$$0.login(<generated>)
+	at com.bellpatra.auth.controller.AuthController.login(AuthController.java:68)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:490)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:351)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:83)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:129)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:334)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:225)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1776)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:975)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:493)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1447)
+2025-09-28 21:58:23 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 21:58:23 - Writing [ApiResponse(status=AUTHENTICATION_ERROR, statusCode=401, message=Invalid credentials, data=null, err (truncated)...]
+2025-09-28 21:58:23 - Completed 401 UNAUTHORIZED
+2025-09-28 21:58:32 - Securing POST /auth/login
+2025-09-28 21:58:32 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:58:32 - Secured POST /auth/login
+2025-09-28 21:58:32 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 21:58:32 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 21:58:32 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=testuser8, password=TestPass123!, rememberMe=false, deviceId=null, deviceNam (truncated)...]
+2025-09-28 21:58:32 - Received login request for: testuser8
+2025-09-28 21:58:32 - Starting user login for: testuser8
+2025-09-28 21:58:32 - Loading user by username: testuser8
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 21:58:32 - User loaded successfully: testuser8
+2025-09-28 21:58:32 - Failed to authenticate since user account is disabled
+2025-09-28 21:58:32 - Authentication failed for user 'testuser8' since their account status is User is disabled
+org.springframework.security.authentication.DisabledException: User is disabled
+	at org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider$DefaultPreAuthenticationChecks.check(AbstractUserDetailsAuthenticationProvider.java:334)
+	at org.springframework.security.authentication.dao.AbstractUserDetailsAuthenticationProvider.authenticate(AbstractUserDetailsAuthenticationProvider.java:149)
+	at org.springframework.security.authentication.ProviderManager.authenticate(ProviderManager.java:182)
+	at com.bellpatra.auth.service.AuthenticationService.authenticateUser(AuthenticationService.java:475)
+	at com.bellpatra.auth.service.AuthenticationService.login(AuthenticationService.java:147)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728)
+	at com.bellpatra.auth.service.AuthenticationService$$SpringCGLIB$$0.login(<generated>)
+	at com.bellpatra.auth.controller.AuthController.login(AuthController.java:68)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:490)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:351)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:83)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:129)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:334)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:225)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1776)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:975)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:493)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1447)
+2025-09-28 21:58:32 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 21:58:32 - Writing [ApiResponse(status=AUTHENTICATION_ERROR, statusCode=401, message=Invalid credentials, data=null, err (truncated)...]
+2025-09-28 21:58:32 - Completed 401 UNAUTHORIZED
+2025-09-28 21:58:34 - Securing GET /actuator/prometheus
+2025-09-28 21:58:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:58:34 - Secured GET /actuator/prometheus
+2025-09-28 21:58:34 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 21:58:34 - Read "application/octet-stream" to []
+2025-09-28 21:58:34 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 21:58:34 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 21:58:34 - Completed 200 OK
+2025-09-28 21:58:49 - Securing POST /auth/login
+2025-09-28 21:58:49 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:58:49 - Secured POST /auth/login
+2025-09-28 21:58:49 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 21:58:49 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 21:58:49 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=testuser8, password=TestPass123!, rememberMe=false, deviceId=null, deviceNam (truncated)...]
+2025-09-28 21:58:49 - Received login request for: testuser8
+2025-09-28 21:58:49 - Securing GET /actuator/prometheus
+2025-09-28 21:58:49 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:58:49 - Secured GET /actuator/prometheus
+2025-09-28 21:58:49 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 21:58:49 - Read "application/octet-stream" to []
+2025-09-28 21:58:49 - Starting user login for: testuser8
+2025-09-28 21:58:49 - Loading user by username: testuser8
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 21:58:49 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 21:58:49 - User loaded successfully: testuser8
+2025-09-28 21:58:49 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 21:58:49 - Completed 200 OK
+2025-09-28 21:58:49 - Authenticated user
+2025-09-28 21:58:50 - Audit event logged: LOGIN_SUCCESS - User logged in successfully
+2025-09-28 21:58:50 - User login successful for: testuser8
+Hibernate: 
+    insert 
+    into
+        refresh_tokens
+        (active, created_at, created_by, deleted, deleted_at, deleted_by, device_id, device_name, expires_at, failed_attempts, ip_address, last_used_at, remember_me, scope, token, token_family, updated_at, updated_by, user_id, user_agent, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 21:58:50 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 21:58:50 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Login successful, data=LoginResponse(accessToken (truncated)...]
+2025-09-28 21:58:50 - Completed 200 OK
+2025-09-28 21:59:04 - Securing GET /actuator/prometheus
+2025-09-28 21:59:04 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:04 - Secured GET /actuator/prometheus
+2025-09-28 21:59:04 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 21:59:04 - Read "application/octet-stream" to []
+2025-09-28 21:59:04 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 21:59:04 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 21:59:04 - Completed 200 OK
+2025-09-28 21:59:19 - Securing GET /actuator/prometheus
+2025-09-28 21:59:19 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:19 - Secured GET /actuator/prometheus
+2025-09-28 21:59:19 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 21:59:19 - Read "application/octet-stream" to []
+2025-09-28 21:59:19 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 21:59:19 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 21:59:19 - Completed 200 OK
+2025-09-28 21:59:30 - Securing GET /actuator/info
+2025-09-28 21:59:30 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:30 - Secured GET /actuator/info
+2025-09-28 21:59:30 - GET "/api/v1/actuator/info", parameters={}
+2025-09-28 21:59:30 - Read "application/octet-stream" to []
+2025-09-28 21:59:30 - Using 'application/vnd.spring-boot.actuator.v3+json;q=0.8', given [text/html, application/xhtml+xml, image/avif, image/webp, image/apng, application/xml;q=0.9, */*;q=0.8, application/signed-exchange;v=b3;q=0.7] and supported [application/vnd.spring-boot.actuator.v3+json, application/vnd.spring-boot.actuator.v2+json, application/json]
+2025-09-28 21:59:30 - Writing [{}]
+2025-09-28 21:59:30 - Completed 200 OK
+2025-09-28 21:59:34 - Securing GET /
+2025-09-28 21:59:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:34 - Secured GET /
+2025-09-28 21:59:34 - GET "/api/v1/", parameters={}
+2025-09-28 21:59:34 - Mapped to com.bellpatra.auth.controller.DashboardController#redirectToLanding()
+2025-09-28 21:59:34 - Securing GET /actuator/prometheus
+2025-09-28 21:59:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:34 - Secured GET /actuator/prometheus
+2025-09-28 21:59:34 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 21:59:34 - Read "application/octet-stream" to []
+2025-09-28 21:59:34 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 21:59:34 - View name [redirect:], model {}
+2025-09-28 21:59:34 - Completed 302 FOUND
+2025-09-28 21:59:34 - Securing GET /landing.html
+2025-09-28 21:59:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:34 - Secured GET /landing.html
+2025-09-28 21:59:34 - GET "/api/v1/landing.html", parameters={}
+2025-09-28 21:59:34 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 21:59:34 - Completed 200 OK
+2025-09-28 21:59:34 - Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2025-09-28 21:59:34 - Completed 200 OK
+2025-09-28 21:59:34 - Securing GET /actuator/health
+2025-09-28 21:59:34 - Securing GET /actuator/metrics/jvm.memory.used
+2025-09-28 21:59:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:34 - Secured GET /actuator/health
+2025-09-28 21:59:34 - GET "/api/v1/actuator/health", parameters={}
+2025-09-28 21:59:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:34 - Secured GET /actuator/metrics/jvm.memory.used
+2025-09-28 21:59:34 - GET "/api/v1/actuator/metrics/jvm.memory.used", parameters={}
+2025-09-28 21:59:34 - Read "application/octet-stream" to []
+2025-09-28 21:59:34 - Read "application/octet-stream" to []
+2025-09-28 21:59:34 - Using 'application/vnd.spring-boot.actuator.v3+json', given [*/*] and supported [application/vnd.spring-boot.actuator.v3+json, application/vnd.spring-boot.actuator.v2+json, application/json]
+2025-09-28 21:59:34 - Writing [org.springframework.boot.actuate.metrics.MetricsEndpoint$MetricDescriptor@18194cf8]
+2025-09-28 21:59:34 - Completed 200 OK
+2025-09-28 21:59:34 - Securing GET /actuator/metrics/http.server.requests
+2025-09-28 21:59:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:34 - Secured GET /actuator/metrics/http.server.requests
+2025-09-28 21:59:34 - GET "/api/v1/actuator/metrics/http.server.requests", parameters={}
+2025-09-28 21:59:34 - Read "application/octet-stream" to []
+2025-09-28 21:59:34 - Using 'application/vnd.spring-boot.actuator.v3+json', given [*/*] and supported [application/vnd.spring-boot.actuator.v3+json, application/vnd.spring-boot.actuator.v2+json, application/json]
+2025-09-28 21:59:34 - Writing [org.springframework.boot.actuate.metrics.MetricsEndpoint$MetricDescriptor@f271cbc]
+2025-09-28 21:59:34 - Completed 200 OK
+2025-09-28 21:59:34 - Securing GET /actuator/metrics/process.uptime
+2025-09-28 21:59:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:34 - Secured GET /actuator/metrics/process.uptime
+2025-09-28 21:59:34 - GET "/api/v1/actuator/metrics/process.uptime", parameters={}
+2025-09-28 21:59:34 - Read "application/octet-stream" to []
+2025-09-28 21:59:34 - Using 'application/vnd.spring-boot.actuator.v3+json', given [*/*] and supported [application/vnd.spring-boot.actuator.v3+json, application/vnd.spring-boot.actuator.v2+json, application/json]
+2025-09-28 21:59:34 - Writing [org.springframework.boot.actuate.metrics.MetricsEndpoint$MetricDescriptor@44ac54c2]
+2025-09-28 21:59:34 - Completed 200 OK
+2025-09-28 21:59:35 - Using 'application/vnd.spring-boot.actuator.v3+json', given [*/*] and supported [application/vnd.spring-boot.actuator.v3+json, application/vnd.spring-boot.actuator.v2+json, application/json]
+2025-09-28 21:59:35 - Writing [org.springframework.boot.actuate.health.SystemHealth@9625e97]
+2025-09-28 21:59:35 - Completed 200 OK
+2025-09-28 21:59:45 - Securing GET /api-tester.html
+2025-09-28 21:59:45 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:45 - Secured GET /api-tester.html
+2025-09-28 21:59:45 - GET "/api/v1/api-tester.html", parameters={}
+2025-09-28 21:59:45 - Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
+2025-09-28 21:59:45 - Completed 200 OK
+2025-09-28 21:59:49 - Securing GET /actuator/prometheus
+2025-09-28 21:59:49 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 21:59:49 - Secured GET /actuator/prometheus
+2025-09-28 21:59:49 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 21:59:49 - Read "application/octet-stream" to []
+2025-09-28 21:59:49 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 21:59:49 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 21:59:49 - Completed 200 OK
+2025-09-28 22:00:04 - Securing GET /actuator/prometheus
+2025-09-28 22:00:04 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:00:04 - Secured GET /actuator/prometheus
+2025-09-28 22:00:04 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:00:04 - Read "application/octet-stream" to []
+2025-09-28 22:00:04 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:00:04 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:00:04 - Completed 200 OK
+2025-09-28 22:00:19 - Securing GET /actuator/prometheus
+2025-09-28 22:00:19 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:00:19 - Secured GET /actuator/prometheus
+2025-09-28 22:00:19 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:00:19 - Read "application/octet-stream" to []
+2025-09-28 22:00:19 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:00:19 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:00:19 - Completed 200 OK
+2025-09-28 22:00:34 - Securing GET /actuator/prometheus
+2025-09-28 22:00:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:00:34 - Secured GET /actuator/prometheus
+2025-09-28 22:00:34 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:00:34 - Read "application/octet-stream" to []
+2025-09-28 22:00:34 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:00:34 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:00:34 - Completed 200 OK
+2025-09-28 22:00:40 - Securing GET /auth/login
+2025-09-28 22:00:40 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:00:40 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 22:00:40 - Secured GET /auth/login
+2025-09-28 22:00:40 - GET "/api/v1/auth/login", parameters={}
+2025-09-28 22:00:40 - Using @ExceptionHandler com.bellpatra.auth.exception.GlobalExceptionHandler#handleGenericException(Exception, WebRequest)
+2025-09-28 22:00:40 - Unexpected error: Request method 'GET' is not supported
+org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.handleNoMatch(RequestMappingInfoHandlerMapping.java:267)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.lookupHandlerMethod(AbstractHandlerMethodMapping.java:441)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.getHandlerInternal(AbstractHandlerMethodMapping.java:382)
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:127)
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:68)
+	at org.springframework.web.servlet.handler.AbstractHandlerMapping.getHandler(AbstractHandlerMapping.java:509)
+	at org.springframework.web.servlet.DispatcherServlet.getHandler(DispatcherServlet.java:1284)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1065)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:490)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:351)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:83)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:129)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:334)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:225)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1776)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:975)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:493)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1447)
+2025-09-28 22:00:40 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:00:40 - Writing [ApiResponse(status=INTERNAL_ERROR, statusCode=500, message=An unexpected error occurred, data=null,  (truncated)...]
+2025-09-28 22:00:40 - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported]
+2025-09-28 22:00:40 - Completed 500 INTERNAL_SERVER_ERROR
+2025-09-28 22:00:42 - Securing GET /auth/login
+2025-09-28 22:00:42 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:00:42 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 22:00:42 - Secured GET /auth/login
+2025-09-28 22:00:42 - GET "/api/v1/auth/login", parameters={}
+2025-09-28 22:00:42 - Using @ExceptionHandler com.bellpatra.auth.exception.GlobalExceptionHandler#handleGenericException(Exception, WebRequest)
+2025-09-28 22:00:42 - Unexpected error: Request method 'GET' is not supported
+org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.handleNoMatch(RequestMappingInfoHandlerMapping.java:267)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.lookupHandlerMethod(AbstractHandlerMethodMapping.java:441)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.getHandlerInternal(AbstractHandlerMethodMapping.java:382)
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:127)
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:68)
+	at org.springframework.web.servlet.handler.AbstractHandlerMapping.getHandler(AbstractHandlerMapping.java:509)
+	at org.springframework.web.servlet.DispatcherServlet.getHandler(DispatcherServlet.java:1284)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1065)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:490)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:351)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:83)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:129)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:334)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:225)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1776)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:975)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:493)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1447)
+2025-09-28 22:00:42 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:00:42 - Writing [ApiResponse(status=INTERNAL_ERROR, statusCode=500, message=An unexpected error occurred, data=null,  (truncated)...]
+2025-09-28 22:00:42 - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported]
+2025-09-28 22:00:42 - Completed 500 INTERNAL_SERVER_ERROR
+2025-09-28 22:00:43 - Securing GET /auth/login
+2025-09-28 22:00:43 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:00:43 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 22:00:43 - Secured GET /auth/login
+2025-09-28 22:00:43 - GET "/api/v1/auth/login", parameters={}
+2025-09-28 22:00:43 - Using @ExceptionHandler com.bellpatra.auth.exception.GlobalExceptionHandler#handleGenericException(Exception, WebRequest)
+2025-09-28 22:00:43 - Unexpected error: Request method 'GET' is not supported
+org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.handleNoMatch(RequestMappingInfoHandlerMapping.java:267)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.lookupHandlerMethod(AbstractHandlerMethodMapping.java:441)
+	at org.springframework.web.servlet.handler.AbstractHandlerMethodMapping.getHandlerInternal(AbstractHandlerMethodMapping.java:382)
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:127)
+	at org.springframework.web.servlet.mvc.method.RequestMappingInfoHandlerMapping.getHandlerInternal(RequestMappingInfoHandlerMapping.java:68)
+	at org.springframework.web.servlet.handler.AbstractHandlerMapping.getHandler(AbstractHandlerMapping.java:509)
+	at org.springframework.web.servlet.DispatcherServlet.getHandler(DispatcherServlet.java:1284)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1065)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.ObservationFilterChainDecorator$FilterObservation$SimpleFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:490)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$1(ObservationFilterChainDecorator.java:351)
+	at org.springframework.security.web.ObservationFilterChainDecorator.lambda$wrapSecured$0(ObservationFilterChainDecorator.java:83)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:129)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:125)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:119)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131)
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:101)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:228)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.wrapFilter(ObservationFilterChainDecorator.java:241)
+	at org.springframework.security.web.ObservationFilterChainDecorator$AroundFilterObservation$SimpleAroundFilterObservation.lambda$wrap$0(ObservationFilterChainDecorator.java:334)
+	at org.springframework.security.web.ObservationFilterChainDecorator$ObservationFilter.doFilter(ObservationFilterChainDecorator.java:225)
+	at org.springframework.security.web.ObservationFilterChainDecorator$VirtualFilterChain.doFilter(ObservationFilterChainDecorator.java:138)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:319)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$4(HandlerMappingIntrospector.java:267)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:240)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:116)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:398)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1776)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:975)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:493)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1447)
+2025-09-28 22:00:43 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:00:43 - Writing [ApiResponse(status=INTERNAL_ERROR, statusCode=500, message=An unexpected error occurred, data=null,  (truncated)...]
+2025-09-28 22:00:43 - Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'GET' is not supported]
+2025-09-28 22:00:43 - Completed 500 INTERNAL_SERVER_ERROR
+2025-09-28 22:00:49 - Securing GET /actuator/prometheus
+2025-09-28 22:00:49 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:00:49 - Secured GET /actuator/prometheus
+2025-09-28 22:00:49 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:00:49 - Read "application/octet-stream" to []
+2025-09-28 22:00:49 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:00:49 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:00:49 - Completed 200 OK
+2025-09-28 22:01:04 - Securing GET /actuator/prometheus
+2025-09-28 22:01:04 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:01:04 - Secured GET /actuator/prometheus
+2025-09-28 22:01:04 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:01:04 - Read "application/octet-stream" to []
+2025-09-28 22:01:04 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:01:04 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:01:04 - Completed 200 OK
+2025-09-28 22:01:19 - Securing GET /actuator/prometheus
+2025-09-28 22:01:19 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:01:19 - Secured GET /actuator/prometheus
+2025-09-28 22:01:19 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:01:19 - Read "application/octet-stream" to []
+2025-09-28 22:01:19 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:01:19 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:01:19 - Completed 200 OK
+2025-09-28 22:01:34 - Securing GET /actuator/prometheus
+2025-09-28 22:01:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:01:34 - Secured GET /actuator/prometheus
+2025-09-28 22:01:34 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:01:34 - Read "application/octet-stream" to []
+2025-09-28 22:01:34 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:01:34 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:01:34 - Completed 200 OK
+2025-09-28 22:01:42 - Securing POST /auth/test/verify-email?email=j1ohn6.doe@example.com
+2025-09-28 22:01:42 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:01:42 - Secured POST /auth/test/verify-email?email=j1ohn6.doe@example.com
+2025-09-28 22:01:42 - POST "/api/v1/auth/test/verify-email?email=j1ohn6.doe@example.com", parameters={masked}
+2025-09-28 22:01:42 - Mapped to com.bellpatra.auth.controller.AuthController#testVerifyEmail(String)
+2025-09-28 22:01:42 - Test email verification for: j1ohn6.doe@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.email=?
+2025-09-28 22:01:42 - Email verified for user: j1ohn6.doe@example.com
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 22:01:42 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:01:42 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Email verified successfully for testing, data=Em (truncated)...]
+2025-09-28 22:01:42 - Completed 200 OK
+2025-09-28 22:01:49 - Securing GET /actuator/prometheus
+2025-09-28 22:01:49 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:01:49 - Secured GET /actuator/prometheus
+2025-09-28 22:01:49 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:01:49 - Read "application/octet-stream" to []
+2025-09-28 22:01:49 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:01:49 - Securing POST /auth/login
+2025-09-28 22:01:49 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:01:49 - Secured POST /auth/login
+2025-09-28 22:01:49 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 22:01:49 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 22:01:49 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:01:49 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=j1ohn6.doe@example.com, password=SecurePass123!, rememberMe=false, deviceId= (truncated)...]
+2025-09-28 22:01:49 - Completed 200 OK
+2025-09-28 22:01:49 - Received login request for: j1ohn6.doe@example.com
+2025-09-28 22:01:49 - Starting user login for: j1ohn6.doe@example.com
+2025-09-28 22:01:49 - Loading user by username: j1ohn6.doe@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 22:01:49 - User loaded successfully: j1ohn6.doe@example.com
+2025-09-28 22:01:49 - Authenticated user
+2025-09-28 22:01:49 - Audit event logged: LOGIN_SUCCESS - User logged in successfully
+2025-09-28 22:01:49 - User login successful for: j1ohn6.doe@example.com
+Hibernate: 
+    insert 
+    into
+        refresh_tokens
+        (active, created_at, created_by, deleted, deleted_at, deleted_by, device_id, device_name, expires_at, failed_attempts, ip_address, last_used_at, remember_me, scope, token, token_family, updated_at, updated_by, user_id, user_agent, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 22:01:49 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:01:49 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Login successful, data=LoginResponse(accessToken (truncated)...]
+2025-09-28 22:01:49 - Completed 200 OK
+2025-09-28 22:02:04 - Securing GET /actuator/prometheus
+2025-09-28 22:02:04 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:02:04 - Secured GET /actuator/prometheus
+2025-09-28 22:02:04 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:02:04 - Read "application/octet-stream" to []
+2025-09-28 22:02:04 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:02:04 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:02:04 - Completed 200 OK
+2025-09-28 22:02:19 - Securing GET /actuator/prometheus
+2025-09-28 22:02:19 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:02:19 - Secured GET /actuator/prometheus
+2025-09-28 22:02:19 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:02:19 - Read "application/octet-stream" to []
+2025-09-28 22:02:19 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:02:19 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:02:19 - Completed 200 OK
+2025-09-28 22:02:34 - Securing GET /actuator/prometheus
+2025-09-28 22:02:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:02:34 - Secured GET /actuator/prometheus
+2025-09-28 22:02:34 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:02:34 - Read "application/octet-stream" to []
+2025-09-28 22:02:34 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:02:34 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:02:34 - Completed 200 OK
+2025-09-28 22:02:49 - Securing GET /actuator/prometheus
+2025-09-28 22:02:49 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:02:49 - Secured GET /actuator/prometheus
+2025-09-28 22:02:49 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:02:49 - Read "application/octet-stream" to []
+2025-09-28 22:02:49 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:02:49 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:02:49 - Completed 200 OK
+2025-09-28 22:03:04 - Securing GET /actuator/prometheus
+2025-09-28 22:03:04 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:03:04 - Secured GET /actuator/prometheus
+2025-09-28 22:03:04 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:03:04 - Read "application/octet-stream" to []
+2025-09-28 22:03:04 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:03:04 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:03:04 - Completed 200 OK
+2025-09-28 22:03:19 - Securing POST /auth/login
+2025-09-28 22:03:19 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:03:19 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 22:03:19 - Secured POST /auth/login
+2025-09-28 22:03:19 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 22:03:19 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 22:03:19 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=j1ohn6.doe@example.com, password=SecurePass123!, rememberMe=false, deviceId= (truncated)...]
+2025-09-28 22:03:19 - Received login request for: j1ohn6.doe@example.com
+2025-09-28 22:03:19 - Starting user login for: j1ohn6.doe@example.com
+2025-09-28 22:03:19 - Loading user by username: j1ohn6.doe@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 22:03:19 - User loaded successfully: j1ohn6.doe@example.com
+2025-09-28 22:03:19 - Securing GET /actuator/prometheus
+2025-09-28 22:03:19 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:03:19 - Secured GET /actuator/prometheus
+2025-09-28 22:03:19 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:03:19 - Read "application/octet-stream" to []
+2025-09-28 22:03:19 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:03:19 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:03:19 - Completed 200 OK
+2025-09-28 22:03:19 - Authenticated user
+2025-09-28 22:03:19 - Audit event logged: LOGIN_SUCCESS - User logged in successfully
+2025-09-28 22:03:19 - User login successful for: j1ohn6.doe@example.com
+Hibernate: 
+    insert 
+    into
+        refresh_tokens
+        (active, created_at, created_by, deleted, deleted_at, deleted_by, device_id, device_name, expires_at, failed_attempts, ip_address, last_used_at, remember_me, scope, token, token_family, updated_at, updated_by, user_id, user_agent, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 22:03:19 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:03:19 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Login successful, data=LoginResponse(accessToken (truncated)...]
+2025-09-28 22:03:19 - Completed 200 OK
+2025-09-28 22:03:34 - Securing GET /actuator/prometheus
+2025-09-28 22:03:34 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:03:34 - Secured GET /actuator/prometheus
+2025-09-28 22:03:34 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:03:34 - Read "application/octet-stream" to []
+2025-09-28 22:03:34 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:03:34 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:03:34 - Completed 200 OK
+2025-09-28 22:03:49 - Securing GET /actuator/prometheus
+2025-09-28 22:03:49 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:03:49 - Secured GET /actuator/prometheus
+2025-09-28 22:03:49 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:03:49 - Read "application/octet-stream" to []
+2025-09-28 22:03:49 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:03:49 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:03:49 - Completed 200 OK
+2025-09-28 22:04:04 - Securing GET /actuator/prometheus
+2025-09-28 22:04:04 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:04:04 - Secured GET /actuator/prometheus
+2025-09-28 22:04:04 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:04:04 - Read "application/octet-stream" to []
+2025-09-28 22:04:04 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:04:04 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:04:04 - Completed 200 OK
+2025-09-28 22:19:16 - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m27s659ms).
+2025-09-28 22:19:17 - Securing GET /actuator/prometheus
+2025-09-28 22:19:17 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:19:17 - Secured GET /actuator/prometheus
+2025-09-28 22:19:17 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:19:17 - Read "application/octet-stream" to []
+2025-09-28 22:19:17 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:19:17 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:19:17 - Completed 200 OK
+2025-09-28 22:19:32 - Securing GET /actuator/prometheus
+2025-09-28 22:19:32 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:19:32 - Secured GET /actuator/prometheus
+2025-09-28 22:19:32 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:19:32 - Read "application/octet-stream" to []
+2025-09-28 22:19:32 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:19:32 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:19:32 - Completed 200 OK
+2025-09-28 22:19:47 - Securing GET /actuator/prometheus
+2025-09-28 22:19:47 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:19:47 - Secured GET /actuator/prometheus
+2025-09-28 22:19:47 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:19:47 - Read "application/octet-stream" to []
+2025-09-28 22:19:47 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:19:47 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:19:47 - Completed 200 OK
+2025-09-28 22:20:02 - Securing GET /actuator/prometheus
+2025-09-28 22:20:02 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:20:02 - Secured GET /actuator/prometheus
+2025-09-28 22:20:02 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:20:02 - Read "application/octet-stream" to []
+2025-09-28 22:20:02 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:20:02 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:20:02 - Completed 200 OK
+2025-09-28 22:32:21 - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=12m34s940ms).
+2025-09-28 22:32:22 - Securing GET /actuator/prometheus
+2025-09-28 22:32:22 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:32:22 - Secured GET /actuator/prometheus
+2025-09-28 22:32:22 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:32:22 - Read "application/octet-stream" to []
+2025-09-28 22:32:22 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:32:22 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:32:22 - Completed 200 OK
+2025-09-28 22:32:32 - Securing POST /auth/login
+2025-09-28 22:32:32 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:32:32 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 22:32:32 - Secured POST /auth/login
+2025-09-28 22:32:32 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 22:32:32 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 22:32:32 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=j1ohn6.doe@example.com, password=SecurePass123!, rememberMe=false, deviceId= (truncated)...]
+2025-09-28 22:32:32 - Received login request for: j1ohn6.doe@example.com
+2025-09-28 22:32:32 - Starting user login for: j1ohn6.doe@example.com
+2025-09-28 22:32:32 - Loading user by username: j1ohn6.doe@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 22:32:32 - User loaded successfully: j1ohn6.doe@example.com
+2025-09-28 22:32:32 - Authenticated user
+2025-09-28 22:32:32 - Audit event logged: LOGIN_SUCCESS - User logged in successfully
+2025-09-28 22:32:32 - User login successful for: j1ohn6.doe@example.com
+Hibernate: 
+    insert 
+    into
+        refresh_tokens
+        (active, created_at, created_by, deleted, deleted_at, deleted_by, device_id, device_name, expires_at, failed_attempts, ip_address, last_used_at, remember_me, scope, token, token_family, updated_at, updated_by, user_id, user_agent, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 22:32:32 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:32:32 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Login successful, data=LoginResponse(accessToken (truncated)...]
+2025-09-28 22:32:32 - Completed 200 OK
+2025-09-28 22:32:37 - Securing GET /actuator/prometheus
+2025-09-28 22:32:37 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:32:37 - Secured GET /actuator/prometheus
+2025-09-28 22:32:37 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:32:37 - Read "application/octet-stream" to []
+2025-09-28 22:32:37 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:32:37 - Securing POST /auth/login
+2025-09-28 22:32:37 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:32:37 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 22:32:37 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:32:37 - Secured POST /auth/login
+2025-09-28 22:32:37 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 22:32:37 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 22:32:37 - Completed 200 OK
+2025-09-28 22:32:37 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=j1ohn6.doe@example.com, password=SecurePass123!, rememberMe=false, deviceId= (truncated)...]
+2025-09-28 22:32:37 - Received login request for: j1ohn6.doe@example.com
+2025-09-28 22:32:37 - Starting user login for: j1ohn6.doe@example.com
+2025-09-28 22:32:37 - Loading user by username: j1ohn6.doe@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 22:32:37 - User loaded successfully: j1ohn6.doe@example.com
+2025-09-28 22:32:37 - Authenticated user
+2025-09-28 22:32:37 - Audit event logged: LOGIN_SUCCESS - User logged in successfully
+2025-09-28 22:32:37 - User login successful for: j1ohn6.doe@example.com
+Hibernate: 
+    insert 
+    into
+        refresh_tokens
+        (active, created_at, created_by, deleted, deleted_at, deleted_by, device_id, device_name, expires_at, failed_attempts, ip_address, last_used_at, remember_me, scope, token, token_family, updated_at, updated_by, user_id, user_agent, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 22:32:37 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:32:37 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Login successful, data=LoginResponse(accessToken (truncated)...]
+2025-09-28 22:32:37 - Completed 200 OK
+2025-09-28 22:32:38 - Securing POST /auth/login
+2025-09-28 22:32:38 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:32:38 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 22:32:38 - Secured POST /auth/login
+2025-09-28 22:32:38 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 22:32:38 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 22:32:38 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=j1ohn6.doe@example.com, password=SecurePass123!, rememberMe=false, deviceId= (truncated)...]
+2025-09-28 22:32:38 - Received login request for: j1ohn6.doe@example.com
+2025-09-28 22:32:38 - Starting user login for: j1ohn6.doe@example.com
+2025-09-28 22:32:38 - Loading user by username: j1ohn6.doe@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 22:32:38 - User loaded successfully: j1ohn6.doe@example.com
+2025-09-28 22:32:38 - Authenticated user
+2025-09-28 22:32:38 - Audit event logged: LOGIN_SUCCESS - User logged in successfully
+2025-09-28 22:32:38 - User login successful for: j1ohn6.doe@example.com
+Hibernate: 
+    insert 
+    into
+        refresh_tokens
+        (active, created_at, created_by, deleted, deleted_at, deleted_by, device_id, device_name, expires_at, failed_attempts, ip_address, last_used_at, remember_me, scope, token, token_family, updated_at, updated_by, user_id, user_agent, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 22:32:38 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:32:38 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Login successful, data=LoginResponse(accessToken (truncated)...]
+2025-09-28 22:32:38 - Completed 200 OK
+2025-09-28 22:32:39 - Securing POST /auth/login
+2025-09-28 22:32:39 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:32:39 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 22:32:39 - Secured POST /auth/login
+2025-09-28 22:32:39 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 22:32:39 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 22:32:39 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=j1ohn6.doe@example.com, password=SecurePass123!, rememberMe=false, deviceId= (truncated)...]
+2025-09-28 22:32:39 - Received login request for: j1ohn6.doe@example.com
+2025-09-28 22:32:39 - Starting user login for: j1ohn6.doe@example.com
+2025-09-28 22:32:39 - Loading user by username: j1ohn6.doe@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 22:32:39 - User loaded successfully: j1ohn6.doe@example.com
+2025-09-28 22:32:39 - Authenticated user
+2025-09-28 22:32:39 - Audit event logged: LOGIN_SUCCESS - User logged in successfully
+2025-09-28 22:32:39 - User login successful for: j1ohn6.doe@example.com
+Hibernate: 
+    insert 
+    into
+        refresh_tokens
+        (active, created_at, created_by, deleted, deleted_at, deleted_by, device_id, device_name, expires_at, failed_attempts, ip_address, last_used_at, remember_me, scope, token, token_family, updated_at, updated_by, user_id, user_agent, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 22:32:39 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:32:39 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Login successful, data=LoginResponse(accessToken (truncated)...]
+2025-09-28 22:32:39 - Completed 200 OK
+2025-09-28 22:32:40 - Securing POST /auth/login
+2025-09-28 22:32:40 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:32:40 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 22:32:40 - Secured POST /auth/login
+2025-09-28 22:32:40 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 22:32:40 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 22:32:40 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=j1ohn6.doe@example.com, password=SecurePass123!, rememberMe=false, deviceId= (truncated)...]
+2025-09-28 22:32:40 - Received login request for: j1ohn6.doe@example.com
+2025-09-28 22:32:40 - Starting user login for: j1ohn6.doe@example.com
+2025-09-28 22:32:40 - Loading user by username: j1ohn6.doe@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 22:32:40 - User loaded successfully: j1ohn6.doe@example.com
+2025-09-28 22:32:40 - Authenticated user
+2025-09-28 22:32:40 - Audit event logged: LOGIN_SUCCESS - User logged in successfully
+2025-09-28 22:32:40 - User login successful for: j1ohn6.doe@example.com
+Hibernate: 
+    insert 
+    into
+        refresh_tokens
+        (active, created_at, created_by, deleted, deleted_at, deleted_by, device_id, device_name, expires_at, failed_attempts, ip_address, last_used_at, remember_me, scope, token, token_family, updated_at, updated_by, user_id, user_agent, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 22:32:40 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:32:40 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Login successful, data=LoginResponse(accessToken (truncated)...]
+2025-09-28 22:32:40 - Completed 200 OK
+2025-09-28 22:32:42 - Securing POST /auth/login
+2025-09-28 22:32:42 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:32:42 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 22:32:42 - Secured POST /auth/login
+2025-09-28 22:32:42 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 22:32:42 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 22:32:42 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=j1ohn6.doe@example.com, password=SecurePass123!, rememberMe=false, deviceId= (truncated)...]
+2025-09-28 22:32:42 - Received login request for: j1ohn6.doe@example.com
+2025-09-28 22:32:42 - Starting user login for: j1ohn6.doe@example.com
+2025-09-28 22:32:42 - Loading user by username: j1ohn6.doe@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 22:32:42 - User loaded successfully: j1ohn6.doe@example.com
+2025-09-28 22:32:42 - Authenticated user
+2025-09-28 22:32:42 - Audit event logged: LOGIN_SUCCESS - User logged in successfully
+2025-09-28 22:32:42 - User login successful for: j1ohn6.doe@example.com
+Hibernate: 
+    insert 
+    into
+        refresh_tokens
+        (active, created_at, created_by, deleted, deleted_at, deleted_by, device_id, device_name, expires_at, failed_attempts, ip_address, last_used_at, remember_me, scope, token, token_family, updated_at, updated_by, user_id, user_agent, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 22:32:42 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:32:42 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Login successful, data=LoginResponse(accessToken (truncated)...]
+2025-09-28 22:32:42 - Completed 200 OK
+2025-09-28 22:32:52 - Securing GET /actuator/prometheus
+2025-09-28 22:32:52 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:32:52 - Secured GET /actuator/prometheus
+2025-09-28 22:32:52 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:32:52 - Read "application/octet-stream" to []
+2025-09-28 22:32:52 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:32:52 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:32:52 - Completed 200 OK
+2025-09-28 22:33:07 - Securing GET /actuator/prometheus
+2025-09-28 22:33:07 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:33:07 - Secured GET /actuator/prometheus
+2025-09-28 22:33:07 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:33:07 - Read "application/octet-stream" to []
+2025-09-28 22:33:07 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:33:07 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:33:07 - Completed 200 OK
+2025-09-28 22:33:09 - Securing POST /auth/login
+2025-09-28 22:33:09 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:33:09 - Request requested invalid session id 7ACBEDDE86B601339B92FD12AE6C6FE0
+2025-09-28 22:33:09 - Secured POST /auth/login
+2025-09-28 22:33:09 - POST "/api/v1/auth/login", parameters={}
+2025-09-28 22:33:09 - Mapped to com.bellpatra.auth.controller.AuthController#login(LoginRequest)
+2025-09-28 22:33:10 - Read "application/json;charset=UTF-8" to [LoginRequest(identifier=j1ohn6.doe@example.com, password=SecurePass123!, rememberMe=false, deviceId= (truncated)...]
+2025-09-28 22:33:10 - Received login request for: j1ohn6.doe@example.com
+2025-09-28 22:33:10 - Starting user login for: j1ohn6.doe@example.com
+2025-09-28 22:33:10 - Loading user by username: j1ohn6.doe@example.com
+Hibernate: 
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.created_by,
+        u1_0.deleted,
+        u1_0.deleted_at,
+        u1_0.deleted_by,
+        u1_0.email,
+        u1_0.email_verification_expiry,
+        u1_0.email_verification_token,
+        u1_0.email_verified,
+        u1_0.failed_login_attempts,
+        u1_0.first_name,
+        u1_0.google_id,
+        u1_0.last_login_at,
+        u1_0.last_name,
+        u1_0.ldap_dn,
+        u1_0.locked_until,
+        u1_0.password,
+        u1_0.password_reset_expiry,
+        u1_0.password_reset_token,
+        u1_0.phone,
+        u1_0.preferred_language,
+        u1_0.profile_picture_url,
+        u1_0.remember_me,
+        u1_0.role,
+        u1_0.status,
+        u1_0.timezone,
+        u1_0.updated_at,
+        u1_0.updated_by,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=? 
+        or u1_0.email=? 
+        or u1_0.phone=?
+2025-09-28 22:33:10 - User loaded successfully: j1ohn6.doe@example.com
+2025-09-28 22:33:10 - Authenticated user
+2025-09-28 22:33:10 - Audit event logged: LOGIN_SUCCESS - User logged in successfully
+2025-09-28 22:33:10 - User login successful for: j1ohn6.doe@example.com
+Hibernate: 
+    insert 
+    into
+        refresh_tokens
+        (active, created_at, created_by, deleted, deleted_at, deleted_by, device_id, device_name, expires_at, failed_attempts, ip_address, last_used_at, remember_me, scope, token, token_family, updated_at, updated_by, user_id, user_agent, version, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        audit_logs
+        (action, category, description, details, device_id, duration_ms, error_code, error_message, event_type, ip_address, request_id, requires_attention, resource, result, review_notes, reviewed, reviewed_at, reviewed_by, session_id, severity, stack_trace, status, timestamp, user_id, user_agent, id) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Hibernate: 
+    update
+        users 
+    set
+        deleted=?,
+        deleted_at=?,
+        deleted_by=?,
+        email=?,
+        email_verification_expiry=?,
+        email_verification_token=?,
+        email_verified=?,
+        failed_login_attempts=?,
+        first_name=?,
+        google_id=?,
+        last_login_at=?,
+        last_name=?,
+        ldap_dn=?,
+        locked_until=?,
+        password=?,
+        password_reset_expiry=?,
+        password_reset_token=?,
+        phone=?,
+        preferred_language=?,
+        profile_picture_url=?,
+        remember_me=?,
+        role=?,
+        status=?,
+        timezone=?,
+        updated_at=?,
+        updated_by=?,
+        username=? 
+    where
+        id=?
+2025-09-28 22:33:10 - Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/yaml]
+2025-09-28 22:33:10 - Writing [ApiResponse(status=SUCCESS, statusCode=200, message=Login successful, data=LoginResponse(accessToken (truncated)...]
+2025-09-28 22:33:10 - Completed 200 OK
+2025-09-28 22:33:22 - Securing GET /actuator/prometheus
+2025-09-28 22:33:22 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:33:22 - Secured GET /actuator/prometheus
+2025-09-28 22:33:22 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:33:22 - Read "application/octet-stream" to []
+2025-09-28 22:33:22 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:33:22 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:33:22 - Completed 200 OK
+2025-09-28 22:33:37 - Securing GET /actuator/prometheus
+2025-09-28 22:33:37 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:33:37 - Secured GET /actuator/prometheus
+2025-09-28 22:33:37 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:33:37 - Read "application/octet-stream" to []
+2025-09-28 22:33:37 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:33:37 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:33:37 - Completed 200 OK
+2025-09-28 22:33:52 - Securing GET /actuator/prometheus
+2025-09-28 22:33:52 - Set SecurityContextHolder to anonymous SecurityContext
+2025-09-28 22:33:52 - Secured GET /actuator/prometheus
+2025-09-28 22:33:52 - GET "/api/v1/actuator/prometheus", parameters={}
+2025-09-28 22:33:52 - Read "application/octet-stream" to []
+2025-09-28 22:33:52 - Found 'Content-Type:application/openmetrics-text;version=1.0.0;charset=utf-8' in response
+2025-09-28 22:33:52 - Writing [{35, 32, 84, 89, 80, 69, 32, 97, 112, 112, 108, 105, 99, 97, 116, 105, 111, 110, 95, 114, 101, 97, 1 (truncated)...]
+2025-09-28 22:33:52 - Completed 200 OK

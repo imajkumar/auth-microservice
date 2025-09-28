@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Tester - Chakra ERP Auth Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .request-panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .response-panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .panel h3 {
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group select,
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 200px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .endpoint-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .method-select {
+            width: 120px;
+        }
+
+        .url-input {
+            flex: 1;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .response-content {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            background: transparent;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .preset-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .preset-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .endpoint-input {
+                flex-direction: column;
+            }
+            
+            .method-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="/api/v1/landing.html" class="back-btn">
+        ← Back to Hub
+    </a>
+
+    <div class="container">
+        <div class="header">
+            <h1>🧪 API Tester</h1>
+            <p>Test and explore the Chakra ERP Authentication Service APIs</p>
+        </div>
+
+        <div class="main-content">
+            <div class="request-panel">
+                <h3>📤 Request</h3>
+                
+                <div class="quick-actions">
+                    <button class="preset-btn" onclick="loadPreset('health')">Health Check</button>
+                    <button class="preset-btn" onclick="loadPreset('login')">Login</button>
+                    <button class="preset-btn" onclick="loadPreset('register')">Register</button>
+                    <button class="preset-btn" onclick="loadPreset('pin')">PIN Status</button>
+                    <button class="preset-btn" onclick="loadPreset('metrics')">Metrics</button>
+                </div>
+
+                <div class="form-group">
+                    <label>HTTP Method</label>
+                    <select id="method" class="method-select">
+                        <option value="GET">GET</option>
+                        <option value="POST">POST</option>
+                        <option value="PUT">PUT</option>
+                        <option value="DELETE">DELETE</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Endpoint URL</label>
+                    <div class="endpoint-input">
+                        <input type="text" id="url" class="url-input" placeholder="/api/v1/actuator/health" value="/api/v1/actuator/health">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Request Headers (JSON)</label>
+                    <textarea id="headers" placeholder='{"Content-Type": "application/json", "Authorization": "Bearer token"}'>{
+  "Content-Type": "application/json"
+}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Request Body (JSON)</label>
+                    <textarea id="body" placeholder='{"key": "value"}'></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="sendRequest()">
+                    🚀 Send Request
+                </button>
+                <button class="btn btn-secondary" onclick="clearRequest()">
+                    🗑️ Clear
+                </button>
+            </div>
+
+            <div class="response-panel">
+                <h3>📥 Response</h3>
+                
+                <div id="responseStatus" class="status-indicator status-info">
+                    Ready to send request
+                </div>
+
+                <div id="responseContent" class="response-content">
+                    Send a request to see the response here...
+                </div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Sending request...</p>
+        </div>
+    </div>
+
+    <script>
+        // Preset configurations
+        const presets = {
+            health: {
+                method: 'GET',
+                url: '/api/v1/actuator/health',
+                headers: '{\n  "Content-Type": "application/json"\n}',
+                body: ''
+            },
+            login: {
+                method: 'POST',
+                url: '/api/v1/auth/login',
+                headers: '{\n  "Content-Type": "application/json"\n}',
+                body: '{\n  "identifier": "testuser",\n  "password": "password123",\n  "rememberMe": false\n}'
+            },
+            register: {
+                method: 'POST',
+                url: '/api/v1/auth/register',
+                headers: '{\n  "Content-Type": "application/json"\n}',
+                body: '{\n  "firstName": "John",\n  "lastName": "Doe",\n  "username": "johndoe",\n  "email": "john.doe@example.com",\n  "password": "SecurePass123!",\n  "confirmPassword": "SecurePass123!",\n  "acceptTerms": true,\n  "acceptPrivacyPolicy": true\n}'
+            },
+            pin: {
+                method: 'GET',
+                url: '/api/v1/pin/status',
+                headers: '{\n  "Content-Type": "application/json",\n  "Authorization": "Bearer YOUR_TOKEN_HERE"\n}',
+                body: ''
+            },
+            metrics: {
+                method: 'GET',
+                url: '/api/v1/actuator/metrics',
+                headers: '{\n  "Content-Type": "application/json"\n}',
+                body: ''
+            }
+        };
+
+        // Load preset
+        function loadPreset(presetName) {
+            const preset = presets[presetName];
+            if (preset) {
+                document.getElementById('method').value = preset.method;
+                document.getElementById('url').value = preset.url;
+                document.getElementById('headers').value = preset.headers;
+                document.getElementById('body').value = preset.body;
+                
+                // Update active preset button
+                document.querySelectorAll('.preset-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        // Send request
+        async function sendRequest() {
+            const method = document.getElementById('method').value;
+            const url = document.getElementById('url').value;
+            const headersText = document.getElementById('headers').value;
+            const bodyText = document.getElementById('body').value;
+
+            // Validate URL
+            if (!url.startsWith('/api/v1/')) {
+                showResponse('error', 'URL must start with /api/v1/');
+                return;
+            }
+
+            showLoading(true);
+
+            try {
+                // Parse headers
+                let headers = {};
+                if (headersText.trim()) {
+                    headers = JSON.parse(headersText);
+                }
+
+                // Prepare request options
+                const options = {
+                    method: method,
+                    headers: headers
+                };
+
+                // Add body for POST/PUT requests
+                if ((method === 'POST' || method === 'PUT') && bodyText.trim()) {
+                    options.body = bodyText;
+                }
+
+                // Send request
+                const response = await fetch(url, options);
+                const responseText = await response.text();
+
+                // Try to parse as JSON
+                let responseData;
+                try {
+                    responseData = JSON.parse(responseText);
+                } catch (e) {
+                    responseData = responseText;
+                }
+
+                // Show response
+                const statusClass = response.ok ? 'status-success' : 'status-error';
+                const statusText = `${response.status} ${response.statusText}`;
+                
+                showResponse(statusClass, statusText, responseData);
+
+            } catch (error) {
+                showResponse('status-error', 'Request Failed', error.message);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Show response
+        function showResponse(statusClass, status, content) {
+            const statusElement = document.getElementById('responseStatus');
+            const contentElement = document.getElementById('responseContent');
+            
+            statusElement.className = `status-indicator ${statusClass}`;
+            statusElement.textContent = status;
+            
+            if (typeof content === 'object') {
+                contentElement.textContent = JSON.stringify(content, null, 2);
+            } else {
+                contentElement.textContent = content;
+            }
+        }
+
+        // Clear request
+        function clearRequest() {
+            document.getElementById('method').value = 'GET';
+            document.getElementById('url').value = '/api/v1/actuator/health';
+            document.getElementById('headers').value = '{\n  "Content-Type": "application/json"\n}';
+            document.getElementById('body').value = '';
+            
+            document.getElementById('responseStatus').className = 'status-indicator status-info';
+            document.getElementById('responseStatus').textContent = 'Ready to send request';
+            document.getElementById('responseContent').textContent = 'Send a request to see the response here...';
+            
+            // Clear active preset buttons
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+        }
+
+        // Show/hide loading
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load health check preset by default
+            loadPreset('health');
+        });
+    </script>
+</body>
+</html>

@@ -2,6 +2,12 @@
 
 A comprehensive authentication microservice built with Spring Boot, providing secure user authentication, authorization, and session management for the Chakra ERP system.
 
+## 📖 Documentation
+
+- **[Front Page Documentation](index.html)** - Interactive API documentation with examples
+- **[Markdown Documentation](FRONT_PAGE.md)** - Complete API reference in markdown format
+- **[Docker Setup Guide](DOCKER_SETUP.md)** - Infrastructure setup and configuration
+
 ## 🚀 Features
 
 ### Core Authentication

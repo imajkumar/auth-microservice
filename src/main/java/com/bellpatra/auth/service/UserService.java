@@ -35,7 +35,7 @@ public class UserService implements UserDetailsService {
         User user = userRepository.findByUsernameOrEmailOrPhone(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
         
-        if (user.isDeleted()) {
+        if (user.getDeleted()) {
             throw new UsernameNotFoundException("User account is deleted: " + username);
         }
         
@@ -52,7 +52,7 @@ public class UserService implements UserDetailsService {
         User user = userRepository.findByUsernameOrEmail(identifier)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + identifier));
         
-        if (user.isDeleted()) {
+        if (user.getDeleted()) {
             throw new UsernameNotFoundException("User account is deleted: " + identifier);
         }
         
@@ -69,7 +69,7 @@ public class UserService implements UserDetailsService {
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
         
-        if (user.isDeleted()) {
+        if (user.getDeleted()) {
             throw new UsernameNotFoundException("User account is deleted: " + email);
         }
         
@@ -86,7 +86,7 @@ public class UserService implements UserDetailsService {
         User user = userRepository.findByPhone(phone)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + phone));
         
-        if (user.isDeleted()) {
+        if (user.getDeleted()) {
             throw new UsernameNotFoundException("User account is deleted: " + phone);
         }
         
@@ -103,7 +103,7 @@ public class UserService implements UserDetailsService {
         User user = userRepository.findByGoogleId(googleId)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + googleId));
         
-        if (user.isDeleted()) {
+        if (user.getDeleted()) {
             throw new UsernameNotFoundException("User account is deleted: " + googleId);
         }
         
@@ -120,7 +120,7 @@ public class UserService implements UserDetailsService {
         User user = userRepository.findByLdapDn(ldapDn)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + ldapDn));
         
-        if (user.isDeleted()) {
+        if (user.getDeleted()) {
             throw new UsernameNotFoundException("User account is deleted: " + ldapDn);
         }
         

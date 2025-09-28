@@ -103,6 +103,13 @@ public class RegisterRequest {
     private String oauth2State;
 
     /**
+     * Remember me flag
+     * If true, creates longer-lived refresh tokens
+     */
+    @Builder.Default
+    private Boolean rememberMe = false;
+
+    /**
      * Terms and conditions acceptance
      */
     @Builder.Default

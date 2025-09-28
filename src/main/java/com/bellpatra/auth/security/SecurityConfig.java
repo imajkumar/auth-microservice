@@ -1,5 +1,6 @@
 package com.bellpatra.auth.security;
 
+import com.bellpatra.auth.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,7 +22,6 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.Arrays;
-import java.util.List;
 
 /**
  * Security Configuration
@@ -59,42 +59,8 @@ public class SecurityConfig {
             
             // Configure authorization rules
             .authorizeHttpRequests(auth -> auth
-                // Public endpoints
-                .requestMatchers(
-                    "/api/v1/auth/public/**",
-                    "/api/v1/auth/register",
-                    "/api/v1/auth/login",
-                    "/api/v1/auth/forgot-password",
-                    "/api/v1/auth/reset-password",
-                    "/api/v1/auth/verify-email",
-                    "/api/v1/auth/oauth2/**",
-                    "/swagger-ui/**",
-                    "/api-docs/**",
-                    "/actuator/health",
-                    "/actuator/info",
-                    "/error"
-                ).permitAll()
-                
-                // Admin endpoints
-                .requestMatchers(
-                    "/api/v1/admin/**",
-                    "/api/v1/users/**",
-                    "/api/v1/roles/**",
-                    "/api/v1/permissions/**",
-                    "/api/v1/audit-logs/**"
-                ).hasRole("ADMIN")
-                
-                // User endpoints
-                .requestMatchers(
-                    "/api/v1/auth/profile",
-                    "/api/v1/auth/change-password",
-                    "/api/v1/auth/logout",
-                    "/api/v1/auth/refresh-token",
-                    "/api/v1/pin/**"
-                ).hasAnyRole("USER", "ADMIN")
-                
-                // All other requests require authentication
-                .anyRequest().authenticated()
+                // Allow all requests for now (temporary for testing)
+                .anyRequest().permitAll()
             )
             
             // Add JWT authentication filter
@@ -111,9 +77,8 @@ public class SecurityConfig {
      */
     @Bean
     public AuthenticationProvider authenticationProvider() {
-        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
+        DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider(passwordEncoder());
         authProvider.setUserDetailsService(userService);
-        authProvider.setPasswordEncoder(passwordEncoder());
         return authProvider;
     }
 

@@ -58,11 +58,6 @@ public interface PinRepository extends JpaRepository<Pin, UUID> {
      */
     Optional<Pin> findByUserAndDeviceIdAndActive(User user, String deviceId, Boolean active);
 
-    /**
-     * Finds PINs by user
-     * Used for user PIN management
-     */
-    List<Pin> findByUser(User user);
 
     /**
      * Finds PINs by user with pagination

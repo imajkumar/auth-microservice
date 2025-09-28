@@ -99,15 +99,13 @@ public interface UserRepository extends JpaRepository<User, UUID> {
      * Finds users by role
      * Used for role-based queries
      */
-    @Query("SELECT u FROM User u JOIN u.roles r WHERE r.name = :roleName")
-    List<User> findByRoleName(@Param("roleName") String roleName);
+    List<User> findByRole(String role);
 
     /**
      * Finds users by role with pagination
      * Used for role-based queries with pagination
      */
-    @Query("SELECT u FROM User u JOIN u.roles r WHERE r.name = :roleName")
-    Page<User> findByRoleName(@Param("roleName") String roleName, Pageable pageable);
+    Page<User> findByRole(String role, Pageable pageable);
 
     /**
      * Finds users by email verification status
@@ -235,6 +233,12 @@ public interface UserRepository extends JpaRepository<User, UUID> {
      * Used for password reset validation
      */
     boolean existsByPasswordResetToken(String token);
+
+    /**
+     * Checks if LDAP DN exists
+     * Used for LDAP validation
+     */
+    boolean existsByLdapDn(String ldapDn);
 
     /**
      * Updates user's last login time

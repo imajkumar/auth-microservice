@@ -59,14 +59,9 @@ public class LoginResponse {
     private UserInfo user;
 
     /**
-     * User roles
+     * User role
      */
-    private List<String> roles;
-
-    /**
-     * User permissions
-     */
-    private List<String> permissions;
+    private String role;
 
     /**
      * Session information
@@ -316,44 +311,7 @@ public class LoginResponse {
      * Checks if the user has a specific role
      */
     public boolean hasRole(String role) {
-        return roles != null && roles.contains(role);
-    }
-
-    /**
-     * Checks if the user has any of the specified roles
-     */
-    public boolean hasAnyRole(String... roles) {
-        if (this.roles == null) {
-            return false;
-        }
-        for (String role : roles) {
-            if (this.roles.contains(role)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * Checks if the user has a specific permission
-     */
-    public boolean hasPermission(String permission) {
-        return permissions != null && permissions.contains(permission);
-    }
-
-    /**
-     * Checks if the user has any of the specified permissions
-     */
-    public boolean hasAnyPermission(String... permissions) {
-        if (this.permissions == null) {
-            return false;
-        }
-        for (String permission : permissions) {
-            if (this.permissions.contains(permission)) {
-                return true;
-            }
-        }
-        return false;
+        return this.role != null && this.role.equals(role);
     }
 
     /**

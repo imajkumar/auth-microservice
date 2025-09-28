@@ -2,10 +2,15 @@ package com.bellpatra.auth.service;
 
 import com.bellpatra.auth.dto.ApiResponse;
 import com.bellpatra.auth.dto.pin.PinRequest;
+import com.bellpatra.auth.entity.AuditLog;
 import com.bellpatra.auth.entity.Pin;
 import com.bellpatra.auth.entity.User;
 import com.bellpatra.auth.repository.PinRepository;
 import com.bellpatra.auth.repository.UserRepository;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
@@ -76,9 +81,9 @@ public class PinService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_CREATED,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.PIN_CREATED,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.SUCCESS,
                 "PIN created successfully",
                 user.getId(),
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -94,9 +99,9 @@ public class PinService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_CREATED,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.ERROR,
+                AuditLog.EventType.PIN_CREATED,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.ERROR,
                 "PIN creation failed: " + e.getMessage(),
                 null,
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -142,9 +147,9 @@ public class PinService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_UPDATED,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.PIN_UPDATED,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.SUCCESS,
                 "PIN updated successfully",
                 user.getId(),
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -160,9 +165,9 @@ public class PinService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_UPDATED,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.ERROR,
+                AuditLog.EventType.PIN_UPDATED,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.ERROR,
                 "PIN update failed: " + e.getMessage(),
                 null,
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -206,9 +211,9 @@ public class PinService {
             if (!pin.validatePin(request.getPin())) {
                 // Log audit event
                 auditLogService.logEvent(
-                    AuditLogService.EventType.PIN_VALIDATION_FAILURE,
-                    AuditLogService.EventCategory.AUTHENTICATION,
-                    AuditLogService.EventStatus.FAILURE,
+                    AuditLog.EventType.PIN_VALIDATION_FAILURE,
+                    AuditLog.EventCategory.AUTHENTICATION,
+                    AuditLog.EventStatus.FAILURE,
                     "PIN validation failed",
                     user.getId(),
                     request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -220,9 +225,9 @@ public class PinService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_VALIDATION_SUCCESS,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.PIN_VALIDATION_SUCCESS,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.SUCCESS,
                 "PIN validation successful",
                 user.getId(),
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -238,9 +243,9 @@ public class PinService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_VALIDATION_FAILURE,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.ERROR,
+                AuditLog.EventType.PIN_VALIDATION_FAILURE,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.ERROR,
                 "PIN validation failed: " + e.getMessage(),
                 null,
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -281,9 +286,9 @@ public class PinService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_DELETED,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.PIN_DELETED,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.SUCCESS,
                 "PIN deleted successfully",
                 user.getId(),
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -299,9 +304,9 @@ public class PinService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_DELETED,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.ERROR,
+                AuditLog.EventType.PIN_DELETED,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.ERROR,
                 "PIN deletion failed: " + e.getMessage(),
                 null,
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -345,9 +350,9 @@ public class PinService {
             if (!pin.validatePin(request.getPin())) {
                 // Log audit event
                 auditLogService.logEvent(
-                    AuditLogService.EventType.PIN_VALIDATION_FAILURE,
-                    AuditLogService.EventCategory.AUTHENTICATION,
-                    AuditLogService.EventStatus.FAILURE,
+                    AuditLog.EventType.PIN_VALIDATION_FAILURE,
+                    AuditLog.EventCategory.AUTHENTICATION,
+                    AuditLog.EventStatus.FAILURE,
                     "System unlock failed - invalid PIN",
                     user.getId(),
                     request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -359,9 +364,9 @@ public class PinService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_VALIDATION_SUCCESS,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.PIN_VALIDATION_SUCCESS,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.SUCCESS,
                 "System unlocked successfully",
                 user.getId(),
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -377,9 +382,9 @@ public class PinService {
             
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_VALIDATION_FAILURE,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.ERROR,
+                AuditLog.EventType.PIN_VALIDATION_FAILURE,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.ERROR,
                 "System unlock failed: " + e.getMessage(),
                 null,
                 request.getDevice() != null ? request.getDevice().getIpAddress() : null,
@@ -393,7 +398,7 @@ public class PinService {
     /**
      * Gets the user's PIN status
      */
-    public ApiResponse<PinController.PinStatusResponse> getPinStatus() {
+    public ApiResponse<PinStatusResponse> getPinStatus() {
         try {
             log.info("Getting PIN status for user");
 
@@ -406,14 +411,14 @@ public class PinService {
             // Find PIN
             Pin pin = pinRepository.findByUserAndActive(user, true).orElse(null);
             if (pin == null) {
-                PinController.PinStatusResponse status = new PinController.PinStatusResponse();
+                PinStatusResponse status = new PinStatusResponse();
                 status.setPinSet(false);
                 status.setStatus("NOT_SET");
                 return ApiResponse.success(status, "PIN status retrieved");
             }
 
             // Create status response
-            PinController.PinStatusResponse status = new PinController.PinStatusResponse();
+            PinStatusResponse status = new PinStatusResponse();
             status.setPinSet(true);
             status.setPinLocked(pin.isLocked());
             status.setPinExpired(pin.isExpired());
@@ -457,9 +462,9 @@ public class PinService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_DELETED,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.PIN_DELETED,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.SUCCESS,
                 "PIN reset by admin",
                 userId,
                 null,
@@ -501,9 +506,9 @@ public class PinService {
 
             // Log audit event
             auditLogService.logEvent(
-                AuditLogService.EventType.PIN_UNLOCKED,
-                AuditLogService.EventCategory.AUTHENTICATION,
-                AuditLogService.EventStatus.SUCCESS,
+                AuditLog.EventType.PIN_UNLOCKED,
+                AuditLog.EventCategory.AUTHENTICATION,
+                AuditLog.EventStatus.SUCCESS,
                 "PIN unlocked by admin",
                 userId,
                 null,
@@ -523,7 +528,7 @@ public class PinService {
     /**
      * Gets the user's PIN history
      */
-    public ApiResponse<PinController.PinHistoryResponse> getPinHistory() {
+    public ApiResponse<PinHistoryResponse> getPinHistory() {
         try {
             log.info("Getting PIN history for user");
 
@@ -534,13 +539,13 @@ public class PinService {
             }
 
             // Find PIN history
-            List<Pin> pins = pinRepository.findByUser(user);
+            List<Pin> pins = pinRepository.findByUserAndExpiryRange(user, LocalDateTime.now().minusMonths(6), LocalDateTime.now());
             
             // Create history response
-            PinController.PinHistoryResponse response = new PinController.PinHistoryResponse();
-            List<PinController.PinHistoryResponse.PinHistoryItem> history = pins.stream()
+            PinHistoryResponse response = new PinHistoryResponse();
+            List<PinHistoryResponse.PinHistoryItem> history = pins.stream()
                     .map(pin -> {
-                        PinController.PinHistoryResponse.PinHistoryItem item = new PinController.PinHistoryResponse.PinHistoryItem();
+                        PinHistoryResponse.PinHistoryItem item = new PinHistoryResponse.PinHistoryItem();
                         item.setAction("PIN_" + pin.getStatus().name());
                         item.setDeviceId(pin.getDeviceId());
                         item.setDeviceName(pin.getDeviceName());
@@ -577,5 +582,48 @@ public class PinService {
         // TODO: Implement proper password hashing (BCrypt, Argon2, etc.)
         // For now, using simple hash for demonstration
         return String.valueOf(pin.hashCode());
+    }
+
+    /**
+     * PIN Status Response DTO
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PinStatusResponse {
+        private boolean pinSet;
+        private boolean pinLocked;
+        private boolean pinExpired;
+        private int failedAttempts;
+        private int maxFailedAttempts;
+        private LocalDateTime lockedUntil;
+        private LocalDateTime lastUsedAt;
+        private LocalDateTime createdAt;
+        private String status;
+    }
+
+    /**
+     * PIN History Response DTO
+     */
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PinHistoryResponse {
+        private List<PinHistoryItem> history;
+
+        @Data
+        @Builder
+        @NoArgsConstructor
+        @AllArgsConstructor
+        public static class PinHistoryItem {
+            private String action;
+            private String deviceId;
+            private String deviceName;
+            private String ipAddress;
+            private LocalDateTime timestamp;
+            private boolean success;
+        }
     }
 }

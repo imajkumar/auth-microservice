@@ -17,8 +17,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDateTime;
 import java.util.Collection;
-import java.util.List;
-import java.util.Set;
+import java.util.Collections;
 import java.util.UUID;
 
 /**
@@ -27,7 +26,6 @@ import java.util.UUID;
  * 
  * Features:
  * - Multiple login methods (email, username, phone)
- * - Role-based access control
  * - Account status management
  * - Audit fields for tracking
  * - Password reset capabilities
@@ -92,12 +90,9 @@ public class User implements UserDetails {
 
     /**
      * Encrypted password using BCrypt
-     * Minimum 8 characters, must contain uppercase, lowercase, number, and special character
+     * Password validation is handled in the DTO layer
      */
     @NotBlank(message = "Password is required")
-    @Size(min = 8, message = "Password must be at least 8 characters")
-    @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$", 
-             message = "Password must contain at least one uppercase letter, one lowercase letter, one number, and one special character")
     @Column(nullable = false)
     private String password;
 
@@ -130,16 +125,12 @@ public class User implements UserDetails {
     private UserStatus status = UserStatus.PENDING;
 
     /**
-     * User's roles for authorization
-     * Many-to-many relationship with Role entity
+     * User's role for basic authorization
+     * Simple string-based role (USER, ADMIN, etc.)
      */
-    @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    @JoinTable(
-        name = "user_roles",
-        joinColumns = @JoinColumn(name = "user_id"),
-        inverseJoinColumns = @JoinColumn(name = "role_id")
-    )
-    private Set<Role> roles;
+    @Column(nullable = false, length = 20)
+    @Builder.Default
+    private String role = "USER";
 
     /**
      * Email verification status
@@ -277,13 +268,11 @@ public class User implements UserDetails {
 
     /**
      * Returns the authorities granted to the user
-     * Converts roles to Spring Security authorities
+     * Simple role-based authority
      */
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return roles.stream()
-                .map(role -> new SimpleGrantedAuthority("ROLE_" + role.getName()))
-                .toList();
+        return Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role));
     }
 
     /**
@@ -400,8 +389,7 @@ public class User implements UserDetails {
      * Checks if user has a specific role
      */
     public boolean hasRole(String roleName) {
-        return roles.stream()
-                .anyMatch(role -> role.getName().equals(roleName));
+        return this.role.equals(roleName);
     }
 
     /**

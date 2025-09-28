@@ -28,7 +28,7 @@ import java.util.UUID;
  * @since 2024
  */
 @RestController
-@RequestMapping("/api/v1/auth")
+@RequestMapping("/auth")
 @RequiredArgsConstructor
 @Slf4j
 @Tag(name = "Authentication", description = "Authentication management APIs")
@@ -386,6 +386,31 @@ public class AuthController {
             public void setExpiresAt(java.time.LocalDateTime expiresAt) { this.expiresAt = expiresAt; }
             public Boolean getActive() { return active; }
             public void setActive(Boolean active) { this.active = active; }
+        }
+    }
+
+    /**
+     * Test Endpoint - Verify Email Without Email (Development Only)
+     * 
+     * This endpoint allows manual email verification for testing purposes
+     * Should be removed in production
+     */
+    @PostMapping("/test/verify-email")
+    @Operation(summary = "Test email verification", description = "Manually verify email for testing (Development only)")
+    public ResponseEntity<ApiResponse<String>> testVerifyEmail(@RequestParam String email) {
+        log.info("Test email verification for: {}", email);
+        
+        try {
+            ApiResponse<String> response = authenticationService.testVerifyEmail(email);
+            return ResponseEntity.status(response.getStatusCode()).body(response);
+        } catch (Exception e) {
+            log.error("Test email verification failed for: {}", email, e);
+            ApiResponse<String> errorResponse = ApiResponse.<String>builder()
+                    .status(ApiResponse.ResponseStatus.INTERNAL_ERROR)
+                    .statusCode(500)
+                    .message("Test email verification failed: " + e.getMessage())
+                    .build();
+            return ResponseEntity.status(500).body(errorResponse);
         }
     }
 }
